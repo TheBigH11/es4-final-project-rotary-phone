@@ -3,7 +3,7 @@
     the section of the textbook about memory to remind myself if I need to output
     that somehow. Now however all I know is that I need the input
 */
-// I love copying from the textbook
+// I love copying from the textbook (pg. 230)
 module RAM #(parameter addr_len=6, data_len=32)
 (
     input logic clk, wr,
