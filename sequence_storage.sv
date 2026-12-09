@@ -3,8 +3,8 @@ module sequence_storage #(parameter Y=4, /* NTS: rename with something that make
     input logic clk,
     // What I want is an input that gets used for the wr, but only for one clk cycle
     input logic w_once,
-    // I so want to just put a magic number here, but I'll be kind
-    output logic [Y-1:0]
+    // I do need a name for this output, which is meant to be the current simon
+    output logic [Y-1:0] current
 );
     /* Okay so here, I want two things, first a FSM that cycles through r, w once, wait until r */
     typedef enum logic [1:0] {Read, Write, Wait} statetype;
@@ -20,4 +20,15 @@ module sequence_storage #(parameter Y=4, /* NTS: rename with something that make
         endcase
     assign wr = (state == Write);
     /* This is the end of the state machine that writes once and then goes back to reading */
+
+    /*  Now I need to modifiy the next open memory address when given the write signal, 
+        then go back to reading from the first memory adress. This is so that the player can
+        play the next level after beating the first one.
+        Simple plan, varibale that stores the last memory adress and then we have the RNG output
+        go to the write input of the RAM, with wr going to the wr input of the RAM.
+        Both will have the same clk, and the read from the RAM will go to the current output */
+    logic [Y-1:0] write;
+    u_random random #(/*Something goes here*/) (.clk(clk), .data(write));
+    // Fuck I forgot about the addr, shit shit shit balls
+    u_RAM RAM #(/*Something goes here*/) (.clk(clk), .wr(wr), .addr(/*FIX THIS*/), .write(write), .read(current))
 endmodule
