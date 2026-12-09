@@ -7,7 +7,7 @@
     as random if you have a high enough clk, so that's what I'm doing
 */
 
-module RNG #(parameter size=4) (
+module random #(parameter size=4) (
     input logic clk,
     output logic [size-1:0] data
 );
