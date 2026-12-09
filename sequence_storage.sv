@@ -1,11 +1,11 @@
-module sequence_storage #(parameter data_size=4, max=50) (
+module sequence_storage #(parameter data_len=4, max=50) (
     /* I can't really think of what io we need rn, I guess the clk at least */
     input logic clk,
     // What I want is an input that gets used for the wr, but only for one clk cycle
     input logic w_once,
     input logic [/* Problem child of the code*/: 0] cur_addr,
     // I do need a name for this output, which is meant to be the current simon
-    output logic [data_size-1:0] current
+    output logic [data_len-1:0] current
 );
     /*  Okay, now the new stuff, specifically the addr (which we don't know the lenght of fuck)
         We're going to have one internal variable that stores the current lowest unoccupied addr
@@ -39,10 +39,10 @@ module sequence_storage #(parameter data_size=4, max=50) (
         Simple plan, varibale that stores the last memory adress and then we have the RNG output
         go to the write input of the RAM, with wr going to the wr input of the RAM.
         Both will have the same clk, and the read from the RAM will go to the current output */
-    logic [data_size-1:0] write;
-    u_random random #(data_size) (.clk(clk), .data(write));
+    logic [data_len-1:0] write;
+    u_random random #(data_len) (.clk(clk), .data(write));
     // Fuck I forgot about the addr, shit shit shit balls
-    u_RAM RAM #(/*The problem with this is that I need it to be ciel(log2(max))*/, data_size)
+    u_RAM RAM #(/*The problem with this is that I need it to be ciel(log2(max))*/, data_len)
         (.clk(clk), .wr(wr), .addr(wr ? lu_addr : cur_addr), .write(write), .read(current));
     /*  Okay, from looking at the internet, it looks like ciel(log2(max)) would not be possible
         However, I still need to look and see if there exists a way to find the binary width
