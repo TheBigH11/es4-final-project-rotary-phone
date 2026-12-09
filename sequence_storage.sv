@@ -1,9 +1,9 @@
-module sequence_storage #(parameter data_len=4, max=50) (
+module sequence_storage #(parameter data_len=4, addr_len=6) (
     /* I can't really think of what io we need rn, I guess the clk at least */
     input logic clk,
     // What I want is an input that gets used for the wr, but only for one clk cycle
     input logic w_once,
-    input logic [/* Problem child of the code*/: 0] cur_addr,
+    input logic [addr_len-1:0] cur_addr,
     // I do need a name for this output, which is meant to be the current simon
     output logic [data_len-1:0] current
 );
@@ -11,7 +11,7 @@ module sequence_storage #(parameter data_len=4, max=50) (
         We're going to have one internal variable that stores the current lowest unoccupied addr
         and one that stores which addr to compare against at present, but that could be externally
         given, though I don't know if this module should trust the outside modules. */
-    logic [/* I don't think comments work in square brackets */:0] lu_addr;
+    logic [addr_len-1:0] lu_addr;
     initial lu_addr = 'b0;
     // After some thought, I have decided that the cur_addr will be controled externally
     
@@ -42,10 +42,12 @@ module sequence_storage #(parameter data_len=4, max=50) (
     logic [data_len-1:0] write;
     u_random random #(data_len) (.clk(clk), .data(write));
     // Fuck I forgot about the addr, shit shit shit balls
-    u_RAM RAM #(/*The problem with this is that I need it to be ciel(log2(max))*/, data_len)
+    u_RAM RAM #(addr_len, data_len)
         (.clk(clk), .wr(wr), .addr(wr ? lu_addr : cur_addr), .write(write), .read(current));
     /*  Okay, from looking at the internet, it looks like ciel(log2(max)) would not be possible
         However, I still need to look and see if there exists a way to find the binary width
         of a value in decimal, meaning the number of bits it would take to store a given decimal
         value. */
+
+    // The whole ceil(log2(max)) issue is getting shifted upwards, this relies on it too much
 endmodule
