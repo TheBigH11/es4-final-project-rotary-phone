@@ -1,5 +1,5 @@
-module sequence_storage #(parameter Y=4, /* NTS: rename with something that makes sense*/ max=50) (
-    /* I can't really think of what io we need rn, I guess the clk at least*/
+module sequence_storage #(parameter Y=4, /*NTS: rename with something that makes sense*/ max=50) (
+    /* I can't really think of what io we need rn, I guess the clk at least */
     input logic clk,
     // What I want is an input that gets used for the wr, but only for one clk cycle
     input logic w_once,
@@ -28,7 +28,17 @@ module sequence_storage #(parameter Y=4, /* NTS: rename with something that make
         go to the write input of the RAM, with wr going to the wr input of the RAM.
         Both will have the same clk, and the read from the RAM will go to the current output */
     logic [Y-1:0] write;
-    u_random random #(/*Something goes here*/) (.clk(clk), .data(write));
+    u_random random #(Y) (.clk(clk), .data(write));
     // Fuck I forgot about the addr, shit shit shit balls
-    u_RAM RAM #(/*Something goes here*/) (.clk(clk), .wr(wr), .addr(/*FIX THIS*/), .write(write), .read(current))
+    u_RAM RAM #(/*The problem with this is that I need it to be ciel(log2(max))*/, Y)
+        (.clk(clk), .wr(wr), .addr(/*FIX THIS*/), .write(write), .read(current));
+    /*  Okay, from looking at the internet, it looks like ciel(log2(max)) would not be possible
+        However, I still need to look and see if there exists a way to find the binary width
+        of a value in decimal, meaning the number of bits it would take to store a given decimal
+        value. */
+    
+    /*  Okay, now the new stuff, specifically the addr (which we don't know the lenght of fuck)
+        We're going to have one internal variable that stores the current lowest unoccupied addr
+        and one that stores which addr to compare against at presnet, but that could be externally
+        given, though I don't know if this module should trust the outside modules. */
 endmodule
