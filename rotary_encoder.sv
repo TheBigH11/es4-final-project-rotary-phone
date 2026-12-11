@@ -11,13 +11,6 @@ module rotary_encoder (
     output logic [3:0] count
 );
 
-logic prev_clk;
-
-//rotary encoder stuff
-//tested it and I think it worked, but not too sure. might have to debug later
-//when turned counter clockwise, it counts up to 9
-//when turned clockwise, it counts down to 0
-
 always_ff @(posedge encoder_clk and reset) begin
     if (reset) begin
         count <= 4'd0;
