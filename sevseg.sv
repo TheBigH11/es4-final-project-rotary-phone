@@ -19,12 +19,12 @@ always_comb begin
         4'h7: leds = 7'b0001111;
         4'h8: leds = 7'b0000000;
         4'h9: leds = 7'b0001100;
-        4'hA: leds = 7'b0001000;
-        4'hB: leds = 7'b1100000;
-        4'hC: leds = 7'b0110001;
-        4'hD: leds = 7'b1000010;
-        4'hE: leds = 7'b0110000;
-        4'hF: leds = 7'b0111000;
+        // 4'hA: leds = 7'b0001000;
+        // 4'hB: leds = 7'b1100000;
+        // 4'hC: leds = 7'b0110001;
+        // 4'hD: leds = 7'b1000010;
+        // 4'hE: leds = 7'b0110000;
+        // 4'hF: leds = 7'b0111000;
         default: leds = 7'b1111111;
     endcase
 end
