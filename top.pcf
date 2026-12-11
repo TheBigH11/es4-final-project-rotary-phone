@@ -1,8 +1,8 @@
 # Inputs
-set_io -pullup yes phone_in 4
+set_io -pullup yes phone_in 43
 
 # Outputs
-set_io phone_pulse_led 3
+set_io phone_pulse_led 36
 set_io hang_up 42
 
 set_io sevseg_leds[6] 9   # G
