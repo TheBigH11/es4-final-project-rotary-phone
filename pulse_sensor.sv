@@ -44,7 +44,7 @@ always_ff @(posedge clk) begin
         counter <= 0;
         previous <= '1;
     end
-    out <= num; // Testing
+    // out <= num; // Testing
 end
 
 endmodule
