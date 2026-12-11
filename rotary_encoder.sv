@@ -5,7 +5,6 @@
 
 module rotary_encoder (
     input logic clk,
-    input logic reset,
     input logic encoder_clk,
     input logic dt,
     input logic sw,
