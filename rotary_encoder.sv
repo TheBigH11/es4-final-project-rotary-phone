@@ -8,8 +8,11 @@ module rotary_encoder (
     input logic reset,
     input logic encoder_clk,
     input logic dt,
-    output logic [3:0] count
+    input logic sw,
+    output logic [3:0] lvl
 );
+
+logic [3:0] count;
 
 always_ff @(posedge encoder_clk and reset) begin
     if (reset) begin
