@@ -1,0 +1,14 @@
+# Inputs
+set_io -pullup yes phone_in 4
+
+# Outputs
+set_io phone_pulse_led 3
+set_io hang_up 42
+
+set_io sevseg_leds[6] 9   # G
+set_io sevseg_leds[5] 11 
+set_io sevseg_leds[4] 18
+set_io sevseg_leds[3] 19
+set_io sevseg_leds[2] 13
+set_io sevseg_leds[1] 21
+set_io sevseg_leds[0] 12  # A

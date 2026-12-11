@@ -1,0 +1,50 @@
+module top (
+    input logic phone_in,
+    output logic phone_pulse_led,
+    output logic hang_up,
+    output logic [6:0] sevseg_leds
+);
+
+
+logic [3:0] num;
+logic clk;
+assign phone_pulse_led = phone_in; // To show rotary pulses
+
+
+// Chip oscillator, 48MHz
+SB_HFOSC #(
+.CLKHF_DIV("0b00")
+) osc (
+.CLKHFPU(1'b1), // Power up
+.CLKHFEN(1'b1), // Enable
+.CLKHF(clk) // Clock output
+);
+
+
+// SUPER HACKY WAY TO TRIGGER RESET for pulse_sensor ONCE AT START
+logic pulse_reset = 1;
+logic [2:0] reset_counter;
+
+always_ff @(posedge clk) begin
+    if (reset_counter == 3'b111) begin
+        pulse_reset <= 0;
+    end
+    reset_counter <= reset_counter + 1;
+end
+
+
+pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
+    .in(phone_in),
+    .clk(clk),
+    .out(num),
+    .hang_up(hang_up),
+    .reset(pulse_reset)
+);
+
+
+sevseg input_num (
+    .in(num),
+    .leds(sevseg_leds)
+);
+
+endmodule
