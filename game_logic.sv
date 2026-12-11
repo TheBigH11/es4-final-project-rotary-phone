@@ -11,7 +11,7 @@
             ciel(log2(max))?
             however I plan to get around perameters
     */
-module game_logic #(perameter level_len) (
+module game_logic #(parameter level_len) (
     input logic clk,
     input logic [3:0] difficulty,
     input logic [3:0] player,

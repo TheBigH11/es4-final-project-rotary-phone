@@ -61,8 +61,9 @@ rotary_encoder encoder (
 	.lvl(lvl)
 );
 
+// OUTPUT TEST NUMBER (WAS NUM)
 sevseg input_num (
-    .in(num),
+    .in(lvl),
     .leds(sevseg_leds)
 );
 
