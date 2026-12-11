@@ -41,10 +41,11 @@ module game_logic #(perameter level_len) (
             // If the player input matches the current digit
             if (player == current)
                 // If the end of the level is reached, move to the next level
-                if (cur_addr == level)
+                if (cur_addr == level) begin
                     // I want to set the w_once to be on (maybe it should just be start_level)
                     start_level <= 1'b1;
-                    i <= 'b0
+                    i <= 'b0;
+                end
                 // Move to the next address if that wasn't the end of the level
                 else cur_addr <= cur_addr + 1;
             else begin
@@ -56,6 +57,6 @@ module game_logic #(perameter level_len) (
     end
     
     // I love magic numbers!
-    sequence_storage u_sequence_storage #(.data_len(4), .addr_len(level_len)) 
-        (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), .current(current))
+    sequence_storage #(.data_len(4), .addr_len(level_len)) 
+        u_sequence_storage (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), .current(current));
 endmodule
