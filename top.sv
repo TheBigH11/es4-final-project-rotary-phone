@@ -2,7 +2,7 @@ module top (
     input logic phone_in,
     output logic phone_pulse_led,
     output logic hang_up,
-    output logic [6:0] sevseg_leds
+    output logic [6:0] sevseg_leds,
     
     // VGA
     input logic clock_in,

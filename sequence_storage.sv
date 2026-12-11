@@ -40,9 +40,9 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
         go to the write input of the RAM, with wr going to the wr input of the RAM.
         Both will have the same clk, and the read from the RAM will go to the current output */
     logic [data_len-1:0] write;
-    u_random random #(data_len) (.clk(clk), .data(write));
+    random #(.data_len(data_len)) u_random (.clk(clk), .data(write));
     // Fuck I forgot about the addr, shit shit shit balls
-    u_RAM RAM #(addr_len, data_len)
+    RAM #(addr_len, data_len) u_RAM
         (.clk(clk), .wr(wr), .addr(wr ? lu_addr : cur_addr), .write(write), .read(current));
     /*  Okay, from looking at the internet, it looks like ciel(log2(max)) would not be possible
         However, I still need to look and see if there exists a way to find the binary width
