@@ -36,7 +36,7 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
         go to the write input of the RAM, with wr going to the wr input of the RAM.
         Both will have the same clk, and the read from the RAM will go to the current output */
     logic [data_len-1:0] write;
-    u_random random #(data_len) (.clk(clk), .data(write));
-    u_RAM RAM #(addr_len, data_len)
+    random u_random #(.data_len(data_len)) (.clk(clk), .data(write));
+    RAM u_RAM #(.addr_len(addr_len), .data_len(data_len))
         (.clk(clk), .wr(wr), .addr(wr ? lu_addr : cur_addr), .write(write), .read(current));
 endmodule
