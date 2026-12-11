@@ -2,7 +2,13 @@ module top (
     input logic phone_in,
     output logic phone_pulse_led,
     output logic hang_up,
-    output logic [6:0] sevseg_leds
+    output logic [6:0] sevseg_leds,
+    
+    // VGA
+    input logic clock_in,
+	output logic clock_out,
+    output logic hsync, vsync,
+    output logic [5:0] rgb
 );
 
 
@@ -46,5 +52,18 @@ sevseg input_num (
     .in(num),
     .leds(sevseg_leds)
 );
+
+
+// PLL
+logic locked;
+mypll u_pll(clock_in, clock_out, locked);
+
+// VGA
+logic [9:0] row;
+logic [9:0] col;
+vga u_vga(clock_out, hsync, vsync, row, col);
+
+// pattern gen
+pattern_gen u_pattern_gen(row, col, rgb);
 
 endmodule

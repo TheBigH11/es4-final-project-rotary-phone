@@ -3,7 +3,7 @@
 
 module sevseg (
     input logic [3:0] in,
-    output logic [6:0] leds
+    output logic [6:0] leds // light emmitting diodes
 );
 
 always_comb begin

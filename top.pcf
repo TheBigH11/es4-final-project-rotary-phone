@@ -5,6 +5,8 @@ set_io -pullup yes phone_in 43
 set_io phone_pulse_led 36
 set_io hang_up 42
 
+
+# Sevseg
 set_io sevseg_leds[6] 12   # A
 set_io sevseg_leds[5] 21 
 set_io sevseg_leds[4] 13
@@ -12,3 +14,19 @@ set_io sevseg_leds[3] 19
 set_io sevseg_leds[2] 18
 set_io sevseg_leds[1] 11
 set_io sevseg_leds[0] 9    # G
+
+
+# VGA
+    # pll clock input/output
+set_io clock_in 20
+set_io clock_out 28
+    # sync
+set_io hsync 46
+set_io vsync 2
+    # rgb
+set_io rgb[5] 44 # red1
+set_io rgb[4] 4  # red0
+set_io rgb[3] 3  # grn1
+set_io rgb[2] 48 # grn0
+set_io rgb[1] 45 # blu1
+set_io rgb[0] 47 # blu0
