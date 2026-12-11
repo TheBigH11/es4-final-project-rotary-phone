@@ -5,13 +5,15 @@ set_io -pullup yes phone_in 43
 set_io phone_pulse_led 36
 set_io hang_up 42
 
-set_io sevseg_leds[6] 9   # G
-set_io sevseg_leds[5] 11 
-set_io sevseg_leds[4] 18
+
+# Sevseg
+set_io sevseg_leds[6] 12   # A
+set_io sevseg_leds[5] 21 
+set_io sevseg_leds[4] 13
 set_io sevseg_leds[3] 19
-set_io sevseg_leds[2] 13
-set_io sevseg_leds[1] 21
-set_io sevseg_leds[0] 12  # A
+set_io sevseg_leds[2] 18
+set_io sevseg_leds[1] 11
+set_io sevseg_leds[0] 9    # G
 
 
 # VGA
