@@ -21,7 +21,7 @@ always_ff @(posedge encoder_clk) begin
 end
 
 always_ff @(negedge encoder_clk) begin
-    if (count < 1'd9) begin
+    if (count < 4'd9) begin
         count <= count + 1'b1;
     end
 end
