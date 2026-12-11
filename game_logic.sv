@@ -16,7 +16,6 @@ module game_logic #(perameter level_len) (
     input logic [3:0] difficulty,
     input logic [3:0] player,
     output logic [3:0] current
-    
 );
     logic start_level;
     // I should pipe down level to the seqence storage
@@ -51,6 +50,8 @@ module game_logic #(perameter level_len) (
             else begin
                 // TODO
                 // Reset the whole thing
+                    // Idea, instead of reseting the RAM, we just write over it like a good memory
+                level = 'b0;
                 // Output loss
             end
         end
