@@ -27,7 +27,7 @@ always_ff @(negedge encoder_clk) begin
 end
 
 always_ff @(posedge clk, reset) begin
-    (sw) begin
+    if (sw) begin
         lvl <= count;
     end
 end
