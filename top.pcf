@@ -12,3 +12,19 @@ set_io sevseg_leds[3] 19
 set_io sevseg_leds[2] 13
 set_io sevseg_leds[1] 21
 set_io sevseg_leds[0] 12  # A
+
+
+# VGA
+    # pll clock input/output
+set_io clock_in 20
+set_io clock_out 28
+    # sync
+set_io hsync 46
+set_io vsync 2
+    # rgb
+set_io rgb[5] 44 # red1
+set_io rgb[4] 4  # red0
+set_io rgb[3] 3  # grn1
+set_io rgb[2] 48 # grn0
+set_io rgb[1] 45 # blu1
+set_io rgb[0] 47 # blu0
