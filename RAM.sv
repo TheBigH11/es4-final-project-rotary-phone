@@ -1,7 +1,5 @@
 /*  My main goal is to have something that takes in a digit input and stores 
-    it in a shift register, or some other form of memory. I will have to re-read 
-    the section of the textbook about memory to remind myself if I need to output
-    that somehow. Now however all I know is that I need the input
+    it in a shift register, or some other form of memory
 */
 // I love copying from the textbook (pg. 230)
 module RAM #(parameter addr_len=6, data_len=32)

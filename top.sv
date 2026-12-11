@@ -1,8 +1,14 @@
 module top (
+	//phone
     input logic phone_in,
     output logic phone_pulse_led,
     output logic hang_up,
     output logic [6:0] sevseg_leds,
+
+	//rotary encoder
+	input logic eoncoder_clk,
+	input logic dt,
+	input logic sw,
     
     // VGA
     input logic clock_in,
@@ -11,7 +17,7 @@ module top (
     output logic [5:0] rgb
 );
 
-
+logic [3:0] lvl;
 logic [3:0] num;
 logic clk;
 assign phone_pulse_led = phone_in; // To show rotary pulses
@@ -47,6 +53,13 @@ pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
     .reset(pulse_reset)
 );
 
+rotary_encoder encoder (
+	.clk(clk),
+	.encoder_clk(encoder_clk),
+	.dt(dt),
+	.sw(sw),
+	.lvl(lvl)
+);
 
 sevseg input_num (
     .in(num),

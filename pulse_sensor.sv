@@ -22,7 +22,10 @@ always_ff @(posedge clk) begin
             num <= num + 1;
         end
         // Output number of pulses and reset when all nth previous states were consecutively high
-        else if (previous == '1 & (num != 0)) begin
+        else if (previous == '1 & (num == 4'hA)) begin
+            out <= 0;
+            num <= 0;
+        end else if (previous == '1 & (num != 0)) begin
             out <= num;
             num <= 0;
         end
