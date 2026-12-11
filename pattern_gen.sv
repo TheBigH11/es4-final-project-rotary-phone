@@ -27,7 +27,7 @@ module pattern_gen (
     logic [5:0] col_small;
     
     logic [6:0] segments;
-    sevenseg u_sevenseg(digit, ~segments); // digits are displayed in seven-segment style
+    sevseg u_sevenseg(digit, ~segments); // digits are displayed in seven-segment style
     
     always_comb begin
         // set background color
