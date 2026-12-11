@@ -14,14 +14,14 @@ module rotary_encoder (
 logic [3:0] count;
 
 always_ff @(posedge encoder_clk) begin
-    if (count > 4'd1) begin
+    if (dt != encoder_clk) begin
+        if (count > 4'd1) begin
             count <= count - 1'b1;
-     end
-end
-
-always_ff @(negedge encoder_clk) begin
-    if (count < 4'd9) begin
-        count <= count + 1'b1;
+        end
+    end else if (dt == encoder_clk) begin
+        if (count < 4'd9) begin
+            count <= count + 1'b1;
+        end
     end
 end
 
