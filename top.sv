@@ -6,7 +6,7 @@ module top (
     output logic [6:0] sevseg_leds,
 
 	//rotary encoder
-	input logic eoncoder_clk,
+	input logic encoder_clk,
 	input logic dt,
 	input logic sw,
     
