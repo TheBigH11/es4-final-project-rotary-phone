@@ -1,6 +1,6 @@
 /*  This should get the inputs from the other components
             clk (top module)
-            difficulty (rotery dial) TODO
+            difficulty (rotery dial)
             player inputs (rotery phone)
         output to the other components
             playing the sequece of tones (reading throught the RAM after each level)
@@ -12,7 +12,7 @@
             ciel(log2(max))?
             however I plan to get around perameters
     */
-module game_logic #(perameter level_len) (
+module game_logic #(perameter level_len=6) (
     input logic clk,
     input logic [3:0] difficulty,
     input logic [3:0] player,
@@ -69,5 +69,6 @@ module game_logic #(perameter level_len) (
     
     // I love magic numbers!
     sequence_storage #(.data_len(4), .addr_len(level_len)) 
-        u_sequence_storage (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), .current(current));
+        u_sequence_storage (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), 
+                            .current(current), .difficulty(difficulty));
 endmodule

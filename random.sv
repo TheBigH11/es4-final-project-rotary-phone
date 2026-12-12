@@ -3,9 +3,11 @@
 
 module random #(parameter size=4) (
     input logic clk,
+    input logic [3:0] difficulty,
     output logic [size-1:0] data
 );
     always_ff @(posedge clk) begin
-        data <= data + 1; 
+        if (data == difficulty - 1) data <= 0;
+        else data <= data + 1; 
     end
 endmodule
