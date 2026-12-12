@@ -12,32 +12,32 @@ module top (
     
     // VGA
     input logic clock_in,
-	output logic clock_out,
     output logic hsync, vsync,
     output logic [5:0] rgb
 );
 
 logic [3:0] lvl;
 logic [3:0] num;
-logic clk;
+logic clock_out;
 assign phone_pulse_led = phone_in; // To show rotary pulses
 
+mypll u_pll(clock_in, clock_out, locked);
 
 // Chip oscillator, 48MHz
-SB_HFOSC #(
-.CLKHF_DIV("0b00")
-) osc (
-.CLKHFPU(1'b1), // Power up
-.CLKHFEN(1'b1), // Enable
-.CLKHF(clk) // Clock output
-);
+// SB_HFOSC #(
+// .CLKHF_DIV("0b00")
+// ) osc (
+// .CLKHFPU(1'b1), // Power up
+// .CLKHFEN(1'b1), // Enable
+// .CLKHF(clk_top) // Clock output
+// );
 
 
 // SUPER HACKY WAY TO TRIGGER RESET for pulse_sensor ONCE AT START
 logic pulse_reset = 1;
 logic [2:0] reset_counter;
 
-always_ff @(posedge clk) begin
+always_ff @(posedge clock_out) begin
     if (reset_counter == 3'b111) begin
         pulse_reset <= 0;
     end
@@ -47,14 +47,14 @@ end
 
 pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
     .in(phone_in),
-    .clk(clk),
+    .clk(clock_out),
     .out(num),
     .hang_up(hang_up),
     .reset(pulse_reset)
 );
 
 rotary_encoder encoder (
-	.clk(clk),
+	.clk(clock_out),
 	.encoder_clk(encoder_clk),
 	.dt(dt),
 	.sw(sw),
@@ -69,14 +69,24 @@ sevseg input_num (
 
 // PLL
 logic locked;
-mypll u_pll(clock_in, clock_out, locked);
 
 // VGA
 logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
+logic [3:0] digit = 0;
+logic [1:0] bg_color = 2'b00;
+
+logic [6:0] vga_segments;
+
+sevseg vga_sevenseg (
+    .in(digit),
+    .leds(vga_segments)
+);
+    
 // pattern gen
-pattern_gen u_pattern_gen(row, col, rgb);
+// pattern_gen u_pattern_gen(row, col, digit, bg_color, ~vga_segments, rgb);
+pattern_gen u_pattern_gen(row, col, digit, bg_color, 7'b0000000, rgb);
 
 endmodule

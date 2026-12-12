@@ -3,14 +3,15 @@
 module pattern_gen (
     input logic [9:0] row,      // row index of the current pixel
     input logic [9:0] col,      // column index of the current pixel
-    //input logic [3:0] digit,    // what digit we're displaying. values above 9 display no digit.
-    //input logic [1:0] bg_color, // background color. 00: default. 01: correct. 10: incorrect.
+    input logic [3:0] digit,    // what digit we're displaying. values above 9 display no digit.
+    input logic [1:0] bg_color, // background color. 00: default. 01: correct. 10: incorrect.
+    input logic [6:0] segments,
     output logic [5:0] rgb      // the color the current pixel will be set to
 );
-    logic [3:0] digit = 8;
-    logic [1:0] bg_color = 2'b00;
+    // logic [3:0] digit = 8;
+    // logic [1:0] bg_color = 2'b00;
 
-    logic [5:0] on_color = 6'b111000; // color of digit
+    logic [5:0] on_color = 6'b111111; // color of digit
     logic [5:0] bg_default_color = 6'b000111; // default color of background
     logic [5:0] bg_correct_color = 6'b001100; // color of background for correct input
     logic [5:0] bg_incorrect_color = 6'b110000; // color of background for incorrect input
@@ -23,11 +24,10 @@ module pattern_gen (
     
     // row is 7 bits, 0-127
     // col is 6 bits, 0-63
-    logic [6:0] row_small;
-    logic [5:0] col_small;
+    logic [9:0] row_small;
+    logic [9:0] col_small;
     
-    logic [6:0] segments;
-    sevseg u_sevenseg(digit, ~segments); // digits are displayed in seven-segment style
+    // sevseg u_sevenseg(digit, ~segments); // digits are displayed in seven-segment style
     
     always_comb begin
         // set background color
@@ -52,16 +52,10 @@ module pattern_gen (
             // ABCDEFG
             // 6543210
             if (row_small < 12) begin // segment A
-                // if (segments[6]) begin
-                //     rgb = on_color; // segment A is on
-                // end
-                // else begin
-                //     rgb = current_bg_color;  // segment A is off
-                // end
-                case(segments[6])
-                    1'b0: rgb = current_bg_color;
-                    1'b1: rgb = on_color;
-                endcase
+                // case(segments[6])
+                //     1'b0: rgb = current_bg_color;
+                //     1'b1: rgb = on_color;
+                // endcase
             end
             else if (row_small < 46) begin // top 2 vertical segments
                 if (col_small < 12) begin // segment F
