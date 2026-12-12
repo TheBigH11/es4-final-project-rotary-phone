@@ -12,7 +12,7 @@
             ciel(log2(max))?
             however I plan to get around perameters
     */
-module game_logic #(perameter level_len=6) (
+module game_logic #(parameter level_len=6) (
     input logic clk, start,
     input logic [3:0] difficulty,
     input logic [3:0] player,
@@ -64,7 +64,7 @@ module game_logic #(perameter level_len=6) (
             if (start) begin
                 playing = 1'b1;
                 level = 'b0;
-            end
+           end
         end
     end
     

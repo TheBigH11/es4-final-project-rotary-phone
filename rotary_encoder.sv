@@ -5,7 +5,6 @@
 
 module rotary_encoder (
     input logic clk,
-    input logic reset,
     input logic encoder_clk,
     input logic dt,
     input logic sw,
@@ -15,7 +14,7 @@ module rotary_encoder (
 logic [3:0] count;
 
 always_ff @(posedge encoder_clk) begin
-     if (count > 1'd1) begin
+    if (count > 4'd1) begin
             count <= count - 1'b1;
      end
 end
@@ -26,7 +25,7 @@ always_ff @(negedge encoder_clk) begin
     end
 end
 
-always_ff @(posedge clk, reset) begin
+always_ff @(posedge clk) begin
     if (sw) begin
         lvl <= count;
     end
