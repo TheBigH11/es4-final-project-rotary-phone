@@ -60,10 +60,10 @@ module game_logic #(parameter level_len=6) (
         end
         else begin
             // This block will execute each tick if the game is lost
-            if (/* Some input to show the game has started TODO */) begin
+            //if (/* Some input to show the game has started TODO */) begin
                 playing = 1'b1;
                 level = 'b0;
-           end
+            //end
         end
     end
     
