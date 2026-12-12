@@ -70,6 +70,9 @@ module pattern_gen (
                         1'b1: rgb = on_color;
                     endcase
                 end
+                else begin
+                    rgb = current_bg_color;
+                end
             end
             else if (row_small < 58) begin // segment G
                 case(segments[0])
@@ -89,6 +92,9 @@ module pattern_gen (
                         1'b0: rgb = current_bg_color;
                         1'b1: rgb = on_color;
                     endcase
+                end
+                else begin
+                    rgb = current_bg_color;
                 end
             end
             else if (row_small >= 116) begin // segment D
