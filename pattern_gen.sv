@@ -3,7 +3,7 @@
 module pattern_gen (
     input logic [9:0] row,      // row index of the current pixel
     input logic [9:0] col,      // column index of the current pixel
-    input logic [3:0] digit;    // what digit we're displaying. values above 9 display no digit.
+    input logic [3:0] digit,    // what digit we're displaying. values above 9 display no digit.
     input logic [1:0] bg_color, // background color. 00: default. 01: correct. 10: incorrect.
     output logic [5:0] rgb      // the color the current pixel will be set to
 );
