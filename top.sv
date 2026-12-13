@@ -80,7 +80,6 @@ vga u_vga(clock_out, hsync, vsync, row, col);
 logic [1:0] bg_color;
 logic start_level;
 logic [3:0] digit;
-initial start_level = 1'b1;
 
 pattern_gen u_pattern_gen(row, col, start_level ? digit : num, bg_color, rgb);
 
