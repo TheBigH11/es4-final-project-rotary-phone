@@ -97,6 +97,7 @@ game_logic #(
         // Henry is making a variable that shows whenever a new number has been input
             // TODO: implement this variable
     .player(num), // Player's most recent input
+    .new_input(new_input) // Is the input new
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
         // This should now be num's problem. TODO: Check with Henry about that
