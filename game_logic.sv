@@ -13,11 +13,11 @@
             however I plan to get around perameters
     */
 module game_logic #(parameter level_len=6) (
-    input logic clk, start,
-    input logic [3:0] difficulty,
-    input logic [3:0] player,
-    output logic [3:0] current,
-    output logic playing
+    input logic clk, start, // The clk and start the game
+    input logic [3:0] difficulty, // Current difficulty
+    input logic [3:0] player, // Player input
+    output logic [3:0] current, // Current accessed thing in RAM
+    output logic playing // Is the game being played 
 );
     logic start_level;
     // I should pipe down level to the seqence storage
