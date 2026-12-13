@@ -37,7 +37,7 @@ module game_logic #(parameter level_len=6) (
                 (Puts start_level down and resets curr_addr) */
             else if (start_level) begin
                 start_level = 1'b0;
-                curr_addr = 'b0;
+                cur_addr = 'b0;
             end
             
             // User input section
