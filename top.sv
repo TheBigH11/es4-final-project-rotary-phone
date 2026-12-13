@@ -17,7 +17,7 @@ module top (
 );
 
 logic [3:0] lvl;
-logic [3:0] num;
+logic [3:0] input_digit;
 logic clock_out;
 logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
@@ -49,7 +49,7 @@ end
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
-    .out(num),
+    .out(input_digit),
     .hang_up(hang_up),
     .new_input(new_input),
     .reset(start_level)
@@ -64,7 +64,7 @@ rotary_encoder encoder (
 );
 
 sevseg input_num (
-    .in(num),
+    .in(input_digit),
     .leds(sevseg_leds)
 );
 
@@ -79,9 +79,15 @@ vga u_vga(clock_out, hsync, vsync, row, col);
 
 logic [1:0] bg_color;
 logic start_level;
-logic [3:0] digit;
+logic [3:0] prompt_digit;
 
-pattern_gen u_pattern_gen(row, col, start_level ? digit : num, bg_color, rgb);
+pattern_gen u_pattern_gen(
+    .row(row),
+    .col(col),
+    .digit(start_level ? prompt_digit : input_digit),
+    .bg_color(bg_color),
+    .rgb(rgb)
+);
 
 game_logic #(
     /*  TODO: check magic number with group */
@@ -97,7 +103,7 @@ game_logic #(
         // Henry is making a variable that shows whenever a new number has been input
             // TODO: implement this variable
                 // TODO: Test
-    .player(num), // Player's most recent input
+    .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
@@ -105,7 +111,7 @@ game_logic #(
             /*  Grab reset, which should make .out(num) from pulse_sensor
                 a 'd10 (which pattern_gen sees as empty value).
                 TODO: test this */
-    .current(digit), // Current accessed thing in RAM
+    .current(prompt_digit), // Current accessed thing in RAM
     /*  TODO: this goes into bg_color, but will need to be updated 
         to work with the documentaion in pattern_gen */
         /*  This actually doesn't seem to matter, I think I need a new variable that resets to 2'b0
