@@ -19,6 +19,7 @@ module top (
 logic [3:0] lvl;
 logic [3:0] num;
 logic clock_out;
+logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
 
 mypll u_pll(clock_in, clock_out, locked);
@@ -45,12 +46,13 @@ always_ff @(posedge clock_out) begin
 end
 
 
-pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
+pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(num),
-    .hang_up(hang_up), // Used to start the game
-    .reset(start_level) // Reset is happening whenever the level starts
+    .hang_up(hang_up),
+    .new_input(new_input),
+    .reset(start_level)
 );
 
 rotary_encoder encoder (
@@ -75,7 +77,7 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
-logic [1:0] bg_color = 2'b00;
+logic [1:0] bg_color;
 logic start_level;
 logic [3:0] digit;
 initial start_level = 1'b1;
