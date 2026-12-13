@@ -45,7 +45,7 @@ always_ff @(posedge clock_out) begin
 end
 
 
-pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
+pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(num),
@@ -75,7 +75,7 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
-logic [1:0] bg_color = 2'b00;
+logic [1:0] bg_color;
 logic start_level;
 logic [3:0] digit;
 initial start_level = 1'b1;
