@@ -9,67 +9,90 @@
         and then do the internal tracking of 
             the current sequence
             the player's position in that sequence
-            ciel(log2(max))?
             however I plan to get around perameters
     */
 module game_logic #(parameter level_len=6) (
     input logic clk, start, // The clk and start the game
     input logic [3:0] difficulty, // Current difficulty
     input logic [3:0] player, // Player input
+    input logic new_input, // Is this input new?
+    output logic start_level, // Is the level currently starting
     output logic [3:0] current, // Current accessed thing in RAM
-    output logic playing // Is the game being played 
+    output logic [1:0] correct // Was the last input correct
 );
-    logic start_level;
     // I should pipe down level to the seqence storage
     logic [level_len-1:0] i, level, cur_addr;
-    
-    initial playing = 1'b0;
+    logic playing = 0;
 
+    // TODO: Find the correct magic number for this counter
+    logic [8:0] hold_clk = 0;
+
+    // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
         if (playing) begin
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
             if (start_level && i < level) begin
-                i <= i + 1;
-                cur_addr <= i;
+                if (hold_clk == 0) begin
+                    correct <= 2'b00;
+                    i <= i + 1;
+                    cur_addr <= i;
+                end
             end
             /*  Ends the loop if it's gone through everything 
                 (Puts start_level down and resets curr_addr) */
             else if (start_level) begin
-                start_level = 1'b0;
-                curr_addr = 'b0;
+                if (hold_clk == 0) begin
+                    start_level <= 1'b0;
+                    cur_addr <= 'b0;
+                end
             end
             
             // User input section
             else begin
-                // If the player input matches the current digit
-                if (player == current)
-                    // If the end of the level is reached, move to the next level
-                    if (cur_addr == level) begin
-                        // I want to set the w_once to be on (maybe it should just be start_level)
-                        start_level <= 1'b1;
-                        i <= 'b0;
-                        level <= level + 1; // This will break if we get past max level?
+                // Make sure we're not working with a stale input
+                if (new_input) begin
+                    // If the player input matches the current digit
+                    if (player == current) begin
+                        // If the end of the level is reached, move to the next level
+                        correct <= 2'b01;
+                        if (cur_addr == level) begin
+                            // I want to set the w_once to be on (maybe it should just be start_level)
+                            start_level <= 1'b1;
+                            i <= 'b0;
+                            level <= level + 1; // This will break if we get past max level?
+                        end
+                        // Move to the next address if that wasn't the end of the level
+                        else cur_addr <= cur_addr + 1;
                     end
-                    // Move to the next address if that wasn't the end of the level
-                    else cur_addr <= cur_addr + 1;
-                else begin
-                    // Output loss
-                    playing = 1'b0;
+                    else begin
+                        // Output loss
+                        correct <= 2'b10;
+                        playing <= 1'b0;
+                    end
                 end
             end
+            hold_clk <= hold_clk + 1;
         end
         else begin
             // This block will execute each tick if the game is lost
             if (start) begin
-                playing = 1'b1;
-                level = 'b0;
+                playing <= 1'b1;
+                level <= 'b0;
+                hold_clk <= 0;
+                start_level <= 1;
             end
         end
     end
     
     // I love magic numbers!
-    sequence_storage #(.data_len(4), .addr_len(level_len)) 
-        u_sequence_storage (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), 
-                            .current(current), .difficulty(difficulty));
+    sequence_storage #(
+        .data_len(4), .addr_len(level_len)
+    ) u_sequence_storage (
+        .clk(clk), 
+        .w_once(start_level), 
+        .cur_addr(cur_addr), 
+        .current(current), 
+        .difficulty(difficulty)
+    );
 endmodule

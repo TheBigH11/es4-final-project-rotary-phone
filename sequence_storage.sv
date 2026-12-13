@@ -8,8 +8,8 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
 );
     /*  Okay, now the new stuff, specifically the addr
         We're going to have one internal variable that stores the current lowest unoccupied addr */
-    logic [addr_len-1:0] lu_addr;
-    initial lu_addr = 'b0;
+    logic [addr_len-1:0] lu_addr = 'b0;
+    logic wr;
     // After some thought, I have decided that the cur_addr will be controled externally
     
     /* Okay so here, I want two things, first a FSM that cycles through r, w once, wait until r */
@@ -21,10 +21,12 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     end
     always_comb 
         case (state)
-            Read:   if (w_once) nextstate = Write;
+            Read:   if (w_once) nextstate = Write; 
+                    else nextstate = Read;
             Write:  /* I'm making the assumption that we aren't going to Write, Read, Write*/
                     nextstate = Wait;
             Wait:   if (~w_once) nextstate = Read;
+                    else nextstate = Wait;
             default: nextstate = Wait;
         endcase
     assign wr = (state == Write);
@@ -37,7 +39,23 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
         go to the write input of the RAM, with wr going to the wr input of the RAM.
         Both will have the same clk, and the read from the RAM will go to the current output */
     logic [data_len-1:0] write;
-    random #(.data_len(data_len)) u_random (.clk(clk), .difficulty(difficulty), .data(write));
-    RAM #(.addr_len(addr_len), .data_len(data_len)) u_RAM 
-        (.clk(clk), .wr(wr), .addr(wr ? lu_addr : cur_addr), .write(write), .read(current));
+    
+    random #(
+        .size(data_len)
+    ) u_random (
+        .clk(clk),
+        .difficulty(difficulty), 
+        .data(write)
+    );
+    
+    RAM #(
+        .addr_len(addr_len), 
+        .data_len(data_len)
+    ) u_RAM (
+        .clk(clk), 
+        .wr(wr), 
+        .addr(wr ? lu_addr : cur_addr), 
+        .write(write), 
+        .read(current)
+    );
 endmodule
