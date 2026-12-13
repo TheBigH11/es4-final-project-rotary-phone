@@ -75,22 +75,27 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
-logic [3:0] digit = 7;
 logic [1:0] bg_color = 2'b00;
+logic start_level;
+initial start_level = 1'b1;
 
-pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
+pattern_gen u_pattern_gen(row, col, start_level ? digit : num, bg_color, rgb);
 
-// TODO: plug and play
 game_logic u_game_logic #(
-    .level_len(/* TODO: choose magic number */) // How many bits of level do we have
+    .level_len(6 /* TODO: check magic number with group */) // How many bits of level do we have
 ) (
     .clk(clock_out), // clk
-    .start(/* TODO: implement this using hang_up*/), // Tells the game to start
+    .start(hang_up), // Tells the game to start
     .difficulty(/* TODO: figure out which of the inputs goes here */), // Current difficulty
+    /* TODO Fix it so that the code doesn't require one num input every clk cycle */
     .player(num), // Player's most recent input
-    .current(/* TODO: Update to work with digit (It needs to turn off) */), // Current accessed thing in RAM
-    .playing(/* TODO: this goes into bg_color, but will need to be updated 
-                to work with the documentaion in pattern_gen */) // Is the game being played
+    .start_level(start_level),
+    /* TODO: Update to work with digit (It needs to turn off) */
+        // This should now be num's problem. TODO: Check with Henry about that
+    .current(digit), // Current accessed thing in RAM
+    /*  TODO: this goes into bg_color, but will need to be updated 
+        to work with the documentaion in pattern_gen */
+    .playing(bg_color) // Is the game being played
 );
 
 endmodule

@@ -16,15 +16,15 @@ module game_logic #(parameter level_len=6) (
     input logic clk, start, // The clk and start the game
     input logic [3:0] difficulty, // Current difficulty
     input logic [3:0] player, // Player input
+    output logic start_level, // Is the level currently starting
     output logic [3:0] current, // Current accessed thing in RAM
     output logic playing // Is the game being played 
 );
-    logic start_level;
     // I should pipe down level to the seqence storage
     logic [level_len-1:0] i, level, cur_addr;
     
     initial playing = 1'b0;
-
+    // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
         if (playing) begin
             /*  This should loop through the sequence when then level starts,
