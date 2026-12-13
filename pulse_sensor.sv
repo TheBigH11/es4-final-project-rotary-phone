@@ -8,7 +8,8 @@ module pulse_sensor #( parameter COUNTER_WIDTH=20, parameter PREV_WIDTH=20 ) (
     input logic clk,
     input logic reset,
     output logic hang_up,
-    output logic [3:0] out
+    output logic [3:0] out,
+    output new_input // Todo
 );
 
 logic [PREV_WIDTH-1:0] previous; // keeps track of nth previous states -> only reset when all are high
@@ -42,7 +43,7 @@ always_ff @(posedge clk) begin
     counter <= counter + 1;
     // Reset
     if (reset) begin
-        out <= 0;
+        out <= 4'hA;
         num <= 0;
         counter <= 0;
         previous <= '1;

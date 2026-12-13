@@ -45,7 +45,7 @@ always_ff @(posedge clock_out) begin
 end
 
 
-pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
+pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(num),
@@ -76,7 +76,7 @@ logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
 // the digit to display on the VGA. no digit is displayed when >= 10
-logic [3:0] digit = 7;
+logic [3:0] digit = num;
 // background color. 00: default. 01: correct. 10: incorrect.
 logic [1:0] bg_color = 2'b00;
 
