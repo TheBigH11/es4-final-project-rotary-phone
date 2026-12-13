@@ -13,11 +13,11 @@
             however I plan to get around perameters
     */
 module game_logic #(parameter level_len=6) (
-    input logic clk,
-    input logic [3:0] difficulty,
-    input logic [3:0] player,
-    output logic [3:0] current,
-    output logic playing
+    input logic clk, start, // The clk and start the game
+    input logic [3:0] difficulty, // Current difficulty
+    input logic [3:0] player, // Player input
+    output logic [3:0] current, // Current accessed thing in RAM
+    output logic playing // Is the game being played 
 );
     logic start_level;
     // I should pipe down level to the seqence storage
@@ -49,6 +49,7 @@ module game_logic #(parameter level_len=6) (
                         // I want to set the w_once to be on (maybe it should just be start_level)
                         start_level <= 1'b1;
                         i <= 'b0;
+                        level <= level + 1; // This will break if we get past max level?
                     end
                     // Move to the next address if that wasn't the end of the level
                     else cur_addr <= cur_addr + 1;
@@ -60,10 +61,10 @@ module game_logic #(parameter level_len=6) (
         end
         else begin
             // This block will execute each tick if the game is lost
-            //if (/* Some input to show the game has started TODO */) begin
+            if (start) begin
                 playing = 1'b1;
                 level = 'b0;
-            //end
+            end
         end
     end
     
