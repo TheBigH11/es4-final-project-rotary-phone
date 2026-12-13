@@ -18,7 +18,7 @@ module game_logic #(parameter level_len=6) (
     input logic [3:0] player, // Player input
     output logic start_level, // Is the level currently starting
     output logic [3:0] current, // Current accessed thing in RAM
-    output logic [1:0] correct; // Was the last input correct
+    output logic [1:0] correct // Was the last input correct
     // output logic playing // Is the game being played 
 );
     // I should pipe down level to the seqence storage
@@ -40,13 +40,13 @@ module game_logic #(parameter level_len=6) (
                 (Puts start_level down and resets curr_addr) */
             else if (start_level) begin
                 start_level <= 1'b0;
-                curr_addr <= 'b0;
+                cur_addr <= 'b0;
             end
             
             // User input section
             else begin
                 // If the player input matches the current digit
-                if (player == current)
+                if (player == current) begin
                     // If the end of the level is reached, move to the next level
                     correct <= 2'b01;
                     if (cur_addr == level) begin
@@ -57,6 +57,7 @@ module game_logic #(parameter level_len=6) (
                     end
                     // Move to the next address if that wasn't the end of the level
                     else cur_addr <= cur_addr + 1;
+                end
                 else begin
                     // Output loss
                     correct <= 2'b10;
@@ -68,7 +69,7 @@ module game_logic #(parameter level_len=6) (
             // This block will execute each tick if the game is lost
             if (start) begin
                 playing <= 1'b1;
-                level <= (level_len-1)'b0;
+                level <= 'b0;
             end
         end
     end

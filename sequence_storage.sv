@@ -9,6 +9,7 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     /*  Okay, now the new stuff, specifically the addr
         We're going to have one internal variable that stores the current lowest unoccupied addr */
     logic [addr_len-1:0] lu_addr;
+    logic wr;
     initial lu_addr = 'b0;
     // After some thought, I have decided that the cur_addr will be controled externally
     
@@ -39,7 +40,7 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     logic [data_len-1:0] write;
     
     random #(
-        .data_len(data_len)
+        .size(data_len)
     ) u_random (
         .clk(clk),
         .difficulty(difficulty), 
