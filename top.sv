@@ -91,12 +91,15 @@ game_logic #(
     .clk(clock_out), // clk
     .start(hang_up), // Tells the game to start
     /*  TODO: figure out which of the inputs goes here */
-    .difficulty(), // Current difficulty
+        // I figured it out. TODO: Test
+    .difficulty(lvl), // Current difficulty
     /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
         // Idea, just have a much slower clock that reads the things
         // Henry is making a variable that shows whenever a new number has been input
             // TODO: implement this variable
+                // TODO: Test
     .player(num), // Player's most recent input
+    .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
         // This should now be num's problem. TODO: Check with Henry about that
