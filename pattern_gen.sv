@@ -1,4 +1,6 @@
-// Pattern generation module for VGA
+/* Pattern generation module for VGA.
+ * Used to display digits with a specified bacground color.
+*/
 
 module pattern_gen (
     input logic [9:0] row,      // row index of the current pixel
@@ -8,9 +10,9 @@ module pattern_gen (
     output logic [5:0] rgb      // the color the current pixel will be set to
 );
 
-    logic [5:0] on_color = 6'b111111; // color of digit
-    logic [5:0] bg_default_color = 6'b000010; // default color of background
-    logic [5:0] bg_correct_color = 6'b001100; // color of background for correct input
+    logic [5:0] on_color = 6'b111111;           // color of the displayed digit
+    logic [5:0] bg_default_color = 6'b000010;   // default color of the background
+    logic [5:0] bg_correct_color = 6'b001100;   // color of background for correct input
     logic [5:0] bg_incorrect_color = 6'b110000; // color of background for incorrect input
 
     logic [5:0] current_bg_color;
@@ -61,6 +63,7 @@ module pattern_gen (
     // segment numbers:
     // ABCDEFG
     // 6543210
+    // 7: not currently in a segment
     logic [2:0] curr_segment;
     logic [5:0] curr_seg_rgb;
     
@@ -135,13 +138,14 @@ module pattern_gen (
             else if (col_small < 12 &&
                      row_small >= 58 && row_small < 70)   curr_intersection = 4;
             else if (col_small < 12 && row_small >= 116)  curr_intersection = 3;
-            else if (col_small >= 52 && row_small < 12)        curr_intersection = 0;
+            else if (col_small >= 52 && row_small < 12)   curr_intersection = 0;
             else if (col_small >= 52 &&
                      row_small >= 58 && row_small < 70)   curr_intersection = 1;
             else if (col_small >= 52 && row_small >= 116) curr_intersection = 2;
             else                                          curr_intersection = 6;
         end
         else begin
+            // the current pixel is not in a segment or an intersection
             curr_segment = 7;
             curr_intersection = 6;
         end
