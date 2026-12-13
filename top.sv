@@ -75,18 +75,9 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
-logic [3:0] digit = 0;
+logic [3:0] digit = 7;
 logic [1:0] bg_color = 2'b00;
 
-logic [6:0] vga_segments;
-
-sevseg vga_sevenseg (
-    .in(digit),
-    .leds(vga_segments)
-);
-    
-// pattern gen
-// pattern_gen u_pattern_gen(row, col, digit, bg_color, ~vga_segments, rgb);
-pattern_gen u_pattern_gen(row, col, digit, bg_color, 7'b0000000, rgb);
+pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
 
 endmodule
