@@ -37,7 +37,7 @@ module game_logic #(parameter level_len=6) (
                 (Puts start_level down and resets curr_addr) */
             else if (start_level) begin
                 start_level = 1'b0;
-                curr_addr = 'b0;
+                cur_addr = 'b0;
             end
             
             // User input section
@@ -58,13 +58,13 @@ module game_logic #(parameter level_len=6) (
                 end
             end
         end
-        else begin
-            // This block will execute each tick if the game is lost
-            if (/* Some input to show the game has started TODO */) begin
-                playing = 1'b1;
-                level = 'b0;
-           end
-        end
+        // else begin
+        //     // This block will execute each tick if the game is lost
+        //     if (/* Some input to show the game has started TODO */) begin
+        //         playing = 1'b1;
+        //         level = 'b0;
+        //    end
+        // end
     end
     
     // I love magic numbers!

@@ -13,7 +13,10 @@ module top (
     // VGA
     input logic clock_in,
     output logic hsync, vsync,
-    output logic [5:0] rgb
+    output logic [5:0] rgb,
+
+    // Sound output
+    output logic sound
 );
 
 logic [3:0] lvl;
@@ -23,7 +26,7 @@ assign phone_pulse_led = phone_in; // To show rotary pulses
 
 mypll u_pll(clock_in, clock_out, locked);
 
-// Chip oscillator, 48MHz
+// // Chip oscillator, 48MHz
 // SB_HFOSC #(
 // .CLKHF_DIV("0b00")
 // ) osc (
@@ -64,6 +67,11 @@ rotary_encoder encoder (
 sevseg input_num (
     .in(num),
     .leds(sevseg_leds)
+);
+
+audio_out sound_out (
+    .clk(clock_out),
+    .sound(sound)
 );
 
 
