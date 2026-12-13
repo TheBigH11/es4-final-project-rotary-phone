@@ -99,7 +99,7 @@ game_logic #(
             // TODO: implement this variable
                 // TODO: Test
     .player(num), // Player's most recent input
-    .new_input(new_input) // Is the input new
+    .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
         // This should now be num's problem. TODO: Check with Henry about that
