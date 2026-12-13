@@ -8,6 +8,7 @@ set_io -pullup yes sw 34
 set_io phone_pulse_led 36
 set_io hang_up 42
 set_io sound 32
+set_io clk_output 26
 
 
 # Sevseg

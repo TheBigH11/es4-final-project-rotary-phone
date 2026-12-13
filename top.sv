@@ -16,24 +16,29 @@ module top (
     output logic [5:0] rgb,
 
     // Sound output
-    output logic sound
+    output logic sound,
+
+    output logic clk_output
 );
 
 logic [3:0] lvl;
 logic [3:0] num;
 logic clock_out;
+logic clk_top;
 assign phone_pulse_led = phone_in; // To show rotary pulses
+
+assign clk_output = clk_top;
 
 mypll u_pll(clock_in, clock_out, locked);
 
-// // Chip oscillator, 48MHz
-// SB_HFOSC #(
-// .CLKHF_DIV("0b00")
-// ) osc (
-// .CLKHFPU(1'b1), // Power up
-// .CLKHFEN(1'b1), // Enable
-// .CLKHF(clk_top) // Clock output
-// );
+// Chip oscillator, 48MHz
+SB_HFOSC #(
+.CLKHF_DIV("0b00")
+) osc (
+.CLKHFPU(1'b1), // Power up
+.CLKHFEN(1'b1), // Enable
+.CLKHF(clk_top) // Clock output
+);
 
 
 // SUPER HACKY WAY TO TRIGGER RESET for pulse_sensor ONCE AT START
@@ -49,11 +54,11 @@ end
 
 
 pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
-    .in(phone_in),
-    .clk(clock_out),
-    .out(num),
-    .hang_up(hang_up),
-    .reset(pulse_reset)
+    .in(phone_in), // Phone input pulses
+    .clk(clock_out), // 12MHz clock
+    .out(num), // One decimal digit output
+    .hang_up(hang_up), // On or off based on reciever
+    .reset(pulse_reset) // Set initial values
 );
 
 rotary_encoder encoder (
@@ -65,12 +70,13 @@ rotary_encoder encoder (
 );
 
 sevseg input_num (
-    .in(num),
-    .leds(sevseg_leds)
+    .in(num), // One decimal digit
+    .leds(sevseg_leds) // Outputs to sevseg leds
 );
 
 audio_out sound_out (
-    .clk(clock_out),
+    .clk(clk_top), //
+    .enable(1'b1),
     .sound(sound)
 );
 
