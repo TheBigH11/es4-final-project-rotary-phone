@@ -19,6 +19,7 @@ module top (
 logic [3:0] lvl;
 logic [3:0] num;
 logic clock_out;
+logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
 
 mypll u_pll(clock_in, clock_out, locked);
@@ -50,6 +51,7 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .clk(clock_out),
     .out(num),
     .hang_up(hang_up),
+    .new_input(new_input),
     .reset(pulse_reset)
 );
 
