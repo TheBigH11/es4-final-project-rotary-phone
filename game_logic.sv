@@ -64,7 +64,7 @@ module game_logic #(parameter level_len=6) (
             if (start) begin
                 playing = 1'b1;
                 level = 'b0;
-           end
+            //end
         end
     end
     
