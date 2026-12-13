@@ -49,8 +49,8 @@ pulse_sensor #( .COUNTER_WIDTH(20) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(num),
-    .hang_up(hang_up),
-    .reset(pulse_reset)
+    .hang_up(hang_up), // Used to start the game
+    .reset(start_level) // Reset is happening whenever the level starts
 );
 
 rotary_encoder encoder (
@@ -93,7 +93,7 @@ game_logic #(
     /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
         // Idea, just have a much slower clock that reads the things
         // Henry is making a variable that shows whenever a new number has been input
-            // TODO: implement this number
+            // TODO: implement this variable
     .player(num), // Player's most recent input
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
