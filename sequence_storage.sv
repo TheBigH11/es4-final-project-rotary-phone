@@ -43,7 +43,8 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     ) u_random (
         .clk(clk),
         .difficulty(difficulty), 
-        .data(write));
+        .data(write)
+    );
     
     RAM #(
         .addr_len(addr_len), 
