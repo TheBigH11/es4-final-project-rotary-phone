@@ -85,8 +85,8 @@ game_logic u_game_logic #(
     .level_len(/* TODO: choose magic number */) // How many bits of level do we have
 ) (
     .clk(clock_out), // clk
-    .start(/* TODO: implement this */), // Tells the game to start
-    .difficulty(/* TODO:  */), // Current difficulty
+    .start(/* TODO: implement this using hang_up*/), // Tells the game to start
+    .difficulty(/* TODO: figure out which of the inputs goes here */), // Current difficulty
     .player(num), // Player's most recent input
     .current(/* TODO: Update to work with digit (It needs to turn off) */), // Current accessed thing in RAM
     .playing(/* TODO: this goes into bg_color, but will need to be updated 
