@@ -80,4 +80,17 @@ logic [1:0] bg_color = 2'b00;
 
 pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
 
+// TODO: plug and play
+game_logic u_game_logic #(
+    .level_len(/* TODO: choose magic number */) // How many bits of level do we have
+) (
+    .clk(clock_out), // clk
+    .start(/* TODO: implement this */), // Tells the game to start
+    .difficulty(/* TODO:  */), // Current difficulty
+    .player(num), // Player's most recent input
+    .current(/* TODO: Update to work with digit (It needs to turn off) */), // Current accessed thing in RAM
+    .playing(/* TODO: this goes into bg_color, but will need to be updated 
+                to work with the documentaion in pattern_gen */) // Is the game being played
+);
+
 endmodule
