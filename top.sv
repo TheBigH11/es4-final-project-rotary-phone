@@ -92,13 +92,16 @@ game_logic #(
     /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
         // Idea, just have a much slower clock that reads the things
     .player(num), // Player's most recent input
-    .start_level(start_level),
+    .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
         // This should now be num's problem. TODO: Check with Henry about that
     .current(digit), // Current accessed thing in RAM
     /*  TODO: this goes into bg_color, but will need to be updated 
         to work with the documentaion in pattern_gen */
-    .playing(bg_color) // Is the game being played
+        /*  This actually doesn't seem to matter, I think I need a new variable that resets to 2'b0
+            but goes to 2'b1 and 2'b10 when the player inputs correctly or incorrectly respectively */
+        /* This should now be working. TODO: Check that this is working */
+    .correct(bg_color) // Was the last input correct
 );
 
 endmodule
