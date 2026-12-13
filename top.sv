@@ -17,7 +17,7 @@ module top (
 );
 
 logic [3:0] diff;
-logic [3:0] num;
+logic [3:0] input_digit;
 logic clock_out;
 logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
@@ -27,7 +27,7 @@ mypll u_pll(clock_in, clock_out, locked);
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
-    .out(num),
+    .out(input_digit),
     .hang_up(hang_up),
     .new_input(new_input),
     .reset(start_level)
@@ -42,7 +42,7 @@ rotary_encoder encoder (
 );
 
 sevseg input_num (
-    .in(num),
+    .in(input_digit),
     .leds(sevseg_leds)
 );
 
@@ -63,13 +63,13 @@ vga u_vga(
 
 logic [1:0] bg_color;
 logic start_level;
-logic [3:0] digit;
+logic [3:0] prompt_digit;
 
-pattern_gen u_pattern_gen (
-    .row(row), 
-    .col(col), 
-    .digit(start_level ? digit : num), 
-    .bg_color(bg_color), 
+pattern_gen u_pattern_gen(
+    .row(row),
+    .col(col),
+    .digit(start_level ? prompt_digit : input_digit),
+    .bg_color(bg_color),
     .rgb(rgb)
 );
 
@@ -81,11 +81,11 @@ game_logic #(
     // TODO: Test
     .difficulty(diff), // Current difficulty
     // TODO: Test
-    .player(num), // Player's most recent input
+  .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
     /*  TODO: test this */
-    .current(digit), // Current accessed thing in RAM
+  .current(prompt_digit), // Current accessed thing in RAM
     /*  TODO: Check that this is working */
     .correct(bg_color) // Was the last input correct
 );
