@@ -52,7 +52,7 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .out(num),
     .hang_up(hang_up),
     .new_input(new_input),
-    .reset(pulse_reset)
+    .reset(start_level)
 );
 
 rotary_encoder encoder (
@@ -94,10 +94,15 @@ game_logic #(
     .difficulty(), // Current difficulty
     /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
         // Idea, just have a much slower clock that reads the things
+        // Henry is making a variable that shows whenever a new number has been input
+            // TODO: implement this variable
     .player(num), // Player's most recent input
     .start_level(start_level), // Is the level currently starting
     /*  TODO: Update to work with digit (It needs to turn off) */
         // This should now be num's problem. TODO: Check with Henry about that
+            /*  Grab reset, which should make .out(num) from pulse_sensor
+                a 'd10 (which pattern_gen sees as empty value).
+                TODO: test this */
     .current(digit), // Current accessed thing in RAM
     /*  TODO: this goes into bg_color, but will need to be updated 
         to work with the documentaion in pattern_gen */
