@@ -77,11 +77,34 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
-// the digit to display on the VGA. no digit is displayed when >= 10
-logic [3:0] digit = num;
-// background color. 00: default. 01: correct. 10: incorrect.
-logic [1:0] bg_color = 2'b00;
+logic [1:0] bg_color;
+logic start_level;
+logic [3:0] digit;
+initial start_level = 1'b1;
 
-pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
+pattern_gen u_pattern_gen(row, col, start_level ? digit : num, bg_color, rgb);
+
+game_logic #(
+    /*  TODO: check magic number with group */
+    .level_len(6) // How many bits of level do we have
+) u_game_logic (
+    .clk(clock_out), // clk
+    .start(hang_up), // Tells the game to start
+    /*  TODO: figure out which of the inputs goes here */
+    .difficulty(), // Current difficulty
+    /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
+        // Idea, just have a much slower clock that reads the things
+    .player(num), // Player's most recent input
+    .start_level(start_level), // Is the level currently starting
+    /*  TODO: Update to work with digit (It needs to turn off) */
+        // This should now be num's problem. TODO: Check with Henry about that
+    .current(digit), // Current accessed thing in RAM
+    /*  TODO: this goes into bg_color, but will need to be updated 
+        to work with the documentaion in pattern_gen */
+        /*  This actually doesn't seem to matter, I think I need a new variable that resets to 2'b0
+            but goes to 2'b1 and 2'b10 when the player inputs correctly or incorrectly respectively */
+        /* This should now be working. TODO: Check that this is working */
+    .correct(bg_color) // Was the last input correct
+);
 
 endmodule
