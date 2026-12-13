@@ -80,6 +80,7 @@ module game_logic #(parameter level_len=6) (
                 playing <= 1'b1;
                 level <= 'b0;
                 hold_clk <= 0;
+                start_level <= 1;
             end
         end
     end
