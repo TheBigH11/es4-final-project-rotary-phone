@@ -24,6 +24,7 @@ module game_logic #(parameter level_len=6) (
     logic [level_len-1:0] i, level, cur_addr;
     
     initial playing = 1'b0;
+
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
         if (playing) begin
@@ -63,13 +64,18 @@ module game_logic #(parameter level_len=6) (
             // This block will execute each tick if the game is lost
             if (start) begin
                 playing = 1'b1;
-                level = 'b0;
+                level = (level_len-1)'b0;
             end
         end
     end
     
     // I love magic numbers!
-    sequence_storage #(.data_len(4), .addr_len(level_len)) 
-        u_sequence_storage (.clk(clk), .w_once(start_level), .cur_addr(cur_addr), 
-                            .current(current), .difficulty(difficulty));
+    sequence_storage #(
+        .data_len(4), .addr_len(level_len)
+    ) u_sequence_storage (
+        .clk(clk), 
+        .w_once(start_level), 
+        .cur_addr(cur_addr), 
+        .current(current), 
+        .difficulty(difficulty));
 endmodule

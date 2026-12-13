@@ -81,15 +81,16 @@ initial start_level = 1'b1;
 
 pattern_gen u_pattern_gen(row, col, start_level ? digit : num, bg_color, rgb);
 
-game_logic u_game_logic #(
+game_logic #(
     /*  TODO: check magic number with group */
     .level_len(6) // How many bits of level do we have
-) (
+) u_game_logic (
     .clk(clock_out), // clk
     .start(hang_up), // Tells the game to start
     /*  TODO: figure out which of the inputs goes here */
     .difficulty(), // Current difficulty
     /*  TODO Fix it so that the code doesn't require one num input every clk cycle */
+        // Idea, just have a much slower clock that reads the things
     .player(num), // Player's most recent input
     .start_level(start_level),
     /*  TODO: Update to work with digit (It needs to turn off) */
