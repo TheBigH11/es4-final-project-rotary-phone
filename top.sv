@@ -75,7 +75,9 @@ logic [9:0] row;
 logic [9:0] col;
 vga u_vga(clock_out, hsync, vsync, row, col);
 
+// the digit to display on the VGA. no digit is displayed when >= 10
 logic [3:0] digit = 7;
+// background color. 00: default. 01: correct. 10: incorrect.
 logic [1:0] bg_color = 2'b00;
 
 pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
