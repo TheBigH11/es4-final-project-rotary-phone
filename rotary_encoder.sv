@@ -25,8 +25,10 @@ always_ff @(posedge encoder_clk) begin
     end
 end
 
+always_ff @(posedge clk) begin
 if (sw) begin
-    assign lvl = count;
+        lvl <= count;
+    end
 end
 
 endmodule
