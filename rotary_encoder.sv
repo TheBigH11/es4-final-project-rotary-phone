@@ -1,7 +1,7 @@
-//rotary encoder stuff
-//tested it and I think it worked, but not too sure. might have to debug later
-//when turned counter clockwise, it counts up to 9
-//when turned clockwise, it counts down to 0
+//Input: clk, clk pin of encoder, dt pin, and sw pin
+//output: 4 bit lvl
+//when turned clockwise, it counts up to 9
+//when turned counter clockwise, it counts down to 0
 
 module rotary_encoder (
     input logic clk,
@@ -11,16 +11,20 @@ module rotary_encoder (
     output logic [3:0] lvl
 );
 
-logic [3:0] count;
+logic [3:0] count = 4'd1;
 
 always_ff @(posedge encoder_clk) begin
     if (dt != encoder_clk) begin
         if (count > 4'd1) begin
             count <= count - 1'b1;
+        end else begin
+            count <= 4'b1;
         end
     end else if (dt == encoder_clk) begin
         if (count < 4'd9) begin
             count <= count + 1'b1;
+        end else begin
+            count <= 4'd9;
         end
     end
 end
@@ -32,3 +36,4 @@ if (sw) begin
 end
 
 endmodule
+
