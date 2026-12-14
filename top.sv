@@ -56,7 +56,7 @@ logic [9:0] col;
 vga u_vga(
     .clk(clock_out), 
     .hsync(hsync), 
-    .vsyc(vsync),
+    .vsync(vsync),
     .row(row), 
     .col(col)
 );
