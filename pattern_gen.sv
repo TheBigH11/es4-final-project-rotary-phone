@@ -9,7 +9,7 @@ module pattern_gen (
 );
 
     logic [5:0] on_color = 6'b111111; // color of digit
-    logic [5:0] bg_default_color = 6'b000010; // default color of background
+    logic [5:0] bg_default_color = 6'b010010; // default color of background
     logic [5:0] bg_correct_color = 6'b001100; // color of background for correct input
     logic [5:0] bg_incorrect_color = 6'b110000; // color of background for incorrect input
 

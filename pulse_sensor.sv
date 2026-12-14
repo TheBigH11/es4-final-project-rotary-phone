@@ -9,7 +9,7 @@ module pulse_sensor #( parameter COUNTER_WIDTH=20, parameter PREV_WIDTH=20 ) (
     input logic reset,
     output logic hang_up,
     output logic [3:0] out,
-    output new_input // Todo
+    output logic new_input
 );
 
 logic [PREV_WIDTH-1:0] previous; // keeps track of nth previous states -> only reset when all are high
@@ -26,9 +26,13 @@ always_ff @(posedge clk) begin
         else if (previous == '1 & (num == 4'hA)) begin
             out <= 0;
             num <= 0;
+            new_input <= 1;
         end else if (previous == '1 & (num != 0)) begin
             out <= num;
             num <= 0;
+            new_input <= 1;
+        end else if (new_input == 1) begin
+            new_input <= 0;
         end
         if (previous == 0) begin
         // Check if the reciever has been put down

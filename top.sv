@@ -44,13 +44,15 @@ always_ff @(posedge clock_out) begin
     reset_counter <= reset_counter + 1;
 end
 
+logic new_input;
 
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(num),
     .hang_up(hang_up),
-    .reset(pulse_reset)
+    .reset(pulse_reset),
+    .new_input(new_input)
 );
 
 rotary_encoder encoder (
@@ -80,6 +82,11 @@ logic [3:0] digit = num;
 // background color. 00: default. 01: correct. 10: incorrect.
 logic [1:0] bg_color = 2'b00;
 
-pattern_gen u_pattern_gen(row, col, digit, bg_color, rgb);
+pattern_gen u_pattern_gen(
+    .row(row),
+    .col(col),
+    .digit(digit),
+    .bg_color(bg_color),
+    .rgb(rgb));
 
 endmodule
