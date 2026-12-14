@@ -63,10 +63,8 @@ always_ff @(posedge clk) begin
     syncTwo_enclk <= sync_enclk;
     syncTwo_dt <= sync_dt;
     syncTwo_sw <= sync_sw;
-end
 
 //counter
-always_ff @(posedge clk) begin
     if (state == s1 && nextstate == s2) begin
         if (count < 4'd9)
             count <= count + 1'b1;
