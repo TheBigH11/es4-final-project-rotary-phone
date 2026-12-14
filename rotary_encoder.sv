@@ -11,8 +11,6 @@ module rotary_encoder (
     output logic [3:0] lvl
 );
 
-logic [3:0] count = 4'd1;
-
 always_ff @(posedge encoder_clk) begin
     if (dt != encoder_clk) begin
         if (count > 4'd1) begin
