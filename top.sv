@@ -68,7 +68,7 @@ logic [3:0] prompt_digit;
 pattern_gen u_pattern_gen(
     .row(row),
     .col(col),
-    .digit(start_level ? prompt_digit : input_digit),
+    .digit(/*start_level ? prompt_digit :*/ input_digit),
     .bg_color(bg_color),
     .rgb(rgb)
 );
@@ -77,9 +77,10 @@ game_logic #(
     .level_len(5) // How many bits of level do we have
 ) u_game_logic (
     .clk(clock_out), // clk
-    .start(hang_up), // Tells the game to start
+    .start(~hang_up), // Tells the game to start // Changed: inverted hang_up
     // TODO: Test
-    .difficulty(diff), // Current difficulty
+    // .difficulty(diff), // Current difficulty
+    .difficulty(4'd9), // Changed: hardcoded difficulty
     // TODO: Test
   .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new

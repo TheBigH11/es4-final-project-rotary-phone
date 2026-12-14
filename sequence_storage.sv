@@ -4,11 +4,11 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     input logic w_once,
     input logic [addr_len-1:0] cur_addr,
     input logic [3:0] difficulty,
+    input logic [addr_len-1:0] lu_addr, // Changed to be input logic
     output logic [data_len-1:0] current
 );
     /*  Okay, now the new stuff, specifically the addr
         We're going to have one internal variable that stores the current lowest unoccupied addr */
-    logic [addr_len-1:0] lu_addr = 'b0;
     logic wr;
     // After some thought, I have decided that the cur_addr will be controled externally
     
@@ -16,7 +16,7 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     typedef enum logic [1:0] {Read, Write, Wait} statetype;
     statetype state, nextstate;
     always_ff @(posedge clk) begin
-        if (state == Write) lu_addr <= lu_addr + 'b1; // This line will break from timing or something
+        // deleted: if (state == Write) lu_addr <= lu_addr + 'b1; // This line will break from timing or something
         state <= nextstate;
     end
     always_comb 

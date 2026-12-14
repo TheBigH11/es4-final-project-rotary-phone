@@ -21,17 +21,19 @@ module game_logic #(parameter level_len=6) (
     output logic [1:0] correct // Was the last input correct
 );
     // I should pipe down level to the seqence storage
-    logic [level_len-1:0] i, level, cur_addr;
+    logic [level_len-1:0] i, cur_addr;
+    logic [level_len-1:0] level = 0; // Changed: set default value
     logic playing = 0;
 
     // TODO: Find the correct magic number for this counter
-    logic [8:0] hold_clk = 0;
+    logic [22:0] hold_clk = 0; // Should give a good frequency
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
         if (playing) begin
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
+                // TODO WHY IS THIS BLOCK HAPPENING
             if (start_level && i < level) begin
                 if (hold_clk == 0) begin
                     correct <= 2'b00;
@@ -47,7 +49,7 @@ module game_logic #(parameter level_len=6) (
                     cur_addr <= 'b0;
                 end
             end
-            
+
             // User input section
             else begin
                 // Make sure we're not working with a stale input
@@ -91,6 +93,7 @@ module game_logic #(parameter level_len=6) (
     ) u_sequence_storage (
         .clk(clk), 
         .w_once(start_level), 
+        .lu_addr(level), // Changed: add input
         .cur_addr(cur_addr), 
         .current(current), 
         .difficulty(difficulty)

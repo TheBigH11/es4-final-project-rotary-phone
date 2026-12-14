@@ -21,7 +21,7 @@ set_io sevseg_leds[0] 9    # G
 # VGA
     # pll clock input/output
 set_io clock_in 20
-#set_io clock_out 28
+# set_io clock_out 28
     # sync
 set_io hsync 46
 set_io vsync 2
