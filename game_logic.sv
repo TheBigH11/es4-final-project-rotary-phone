@@ -24,8 +24,7 @@ module game_logic #(parameter level_len=6) (
     logic [level_len-1:0] i, level, cur_addr;
     logic playing = 0;
 
-    // TODO: Find the correct magic number for this counter
-    logic [8:0] hold_clk = 0;
+    logic [22:0] hold_clk = 0;
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
