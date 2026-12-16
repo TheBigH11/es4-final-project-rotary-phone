@@ -22,6 +22,14 @@ logic clock_out;
 logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
 
+// PLL
+logic locked;
+
+// Prompt gen
+logic [1:0] bg_color;
+logic start_level;
+logic [3:0] prompt_digit;
+
 mypll u_pll(clock_in, clock_out, locked);
 
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
@@ -47,9 +55,6 @@ sevseg input_num (
 );
 
 
-// PLL
-logic locked;
-
 // VGA
 logic [9:0] row;
 logic [9:0] col;
@@ -60,10 +65,6 @@ vga u_vga(
     .row(row), 
     .col(col)
 );
-
-logic [1:0] bg_color;
-logic start_level;
-logic [3:0] prompt_digit;
 
 pattern_gen u_pattern_gen(
     .row(row),
