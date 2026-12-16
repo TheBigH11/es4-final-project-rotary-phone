@@ -32,10 +32,18 @@ module tb_game_logic;
     end
 
     initial begin
-        $dumpvars(0, tb_game_logic);
+        //$dumpvars(0, tb_game_logic);
         difficulty = 4'd1;
         start = 0; #10;
-        $display(clk, start, difficulty, player, new_input,
-              start_level, current, correct);
+        $display("clk: ", clk);
+        $display("start: ", start);
+        $display("difficulty: ", difficulty);
+        $display("player: ", player);
+        $display("new_input: ", new_input);
+        $display("start_level: ", start_level); 
+        $display("current: ", current);
+        $display("correct: ", correct);
+        #1;
+        $finish;
     end
 endmodule
