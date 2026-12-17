@@ -45,7 +45,7 @@ module game_logic #(parameter level_len=6) (
                 //$display("hold_clk: ", hold_clk);
                 if (hold_clk == 0) begin
                     if (~first) begin
-                        $display("correct Prompt: ", correct, " -> 3");
+                        //$display("correct Prompt: ", correct, " -> 3");
                         correct <= 2'b11; // This is the prompt color
                         i <= i + 1;
                         cur_addr <= i;
@@ -71,7 +71,7 @@ module game_logic #(parameter level_len=6) (
                     if (player == current) begin
                         // If the end of the level is reached, move to the next level
                         correct <= 2'b01;
-                        $display("correct Correct: ", correct, " -> 1");
+                        //$display("correct Correct: ", correct, " -> 1");
                         //$display("correct is 1 after this: ", correct, "\n");
                         if (cur_addr == level) begin
                             // I want to set the w_once to be on (maybe it should just be start_level)
@@ -85,7 +85,7 @@ module game_logic #(parameter level_len=6) (
                     else begin
                         // Output loss
                         correct <= 2'b10;
-                        $display("correct Incorrect: ", correct, " -> 2");
+                        //$display("correct Incorrect: ", correct, " -> 2");
                         //$display("correct is 2 after this: ", correct, "\n");
                         playing <= 1'b0;
                     end
@@ -94,7 +94,7 @@ module game_logic #(parameter level_len=6) (
                 if (hold_clk == 0) begin
                     if (~first) begin
                         correct <= 2'b00;
-                        $display("correct Default: ", correct, " -> 0");
+                        //$display("correct Default: ", correct, " -> 0");
                     end
                     else first <= 0;
                 end
