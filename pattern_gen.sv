@@ -14,6 +14,7 @@ module pattern_gen (
     logic [5:0] bg_default_color = 6'b000010;   // default color of the background
     logic [5:0] bg_correct_color = 6'b001100;   // color of background for correct input
     logic [5:0] bg_incorrect_color = 6'b110000; // color of background for incorrect input
+    logic [5:0] bg_prompt_color = 6'b000110;
     logic [5:0] def = 6'b010101;
 
     logic [5:0] current_bg_color;
@@ -37,6 +38,7 @@ module pattern_gen (
             2'b00: current_bg_color = bg_default_color;
             2'b01: current_bg_color = bg_correct_color;
             2'b10: current_bg_color = bg_incorrect_color;
+            2'b11: current_bg_color = bg_prompt_color;
             default: current_bg_color = def;
         endcase
     end

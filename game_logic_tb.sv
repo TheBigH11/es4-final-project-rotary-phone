@@ -28,8 +28,8 @@ module tb_game_logic;
         /*  TODO: Check that this is working */
         .correct(correct), // Was the last input correct
 
-        // .level(level),
-        // .i(i)
+        .level(level),
+        .i(i)
     );
 
     always begin
