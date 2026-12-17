@@ -18,7 +18,7 @@ module game_logic #(parameter level_len=6) (
     input logic new_input, // Is this input new?
     output logic start_level, // Is the level currently starting
     output logic [3:0] current, // Current accessed thing in RAM
-    output logic [1:0] correct // Was the last input correct
+    output logic [1:0] correct = 2'b0 // Was the last input correct
 );
     // I should pipe down level to the seqence storage
     logic [level_len-1:0] i, level, cur_addr;
