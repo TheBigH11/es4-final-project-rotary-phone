@@ -9,12 +9,12 @@ module square_wave (
     output logic sound
 );
 
-logic [15:0] slow_freq_div = freq_div >> 3;
-logic [3:0] duty_cycle; // Duty cycle = 50% -> 25%
+// logic [15:0] slow_freq_div = freq_div >> 3;
+logic [3:0] duty_cycle; // Duty cycle = 1/16
 logic [15:0] clk_counter;
 
 always_ff @(posedge clk) begin
-    if (clk_counter > slow_freq_div) begin
+    if (clk_counter > freq_div) begin
         if (duty_cycle == 0) begin
             sound <= 1;
         end else begin
