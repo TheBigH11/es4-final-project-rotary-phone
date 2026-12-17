@@ -11,7 +11,10 @@ module tb_pulse_sensor;
     logic hang_up;
     logic new_input;
 
-    pulse_sensor #( .COUNTER_WIDTH(1) ) u_pulse_sensor (
+    pulse_sensor #( 
+        .COUNTER_WIDTH(1),
+        .PREV_WIDTH(10)
+    ) u_pulse_sensor (
         .in(in),
         .clk(clk),
         .out(out),

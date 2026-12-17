@@ -13,7 +13,10 @@ module tb_game_logic;
     logic [4:0] level;
     logic [4:0] i;
 
-    pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
+    pulse_sensor #(
+        .COUNTER_WIDTH(1),
+        .PREV_WIDTH(10)
+    ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(input_digit),
@@ -51,16 +54,27 @@ module tb_game_logic;
     end
 
     initial begin
-        //$dumpvars(0, tb_game_logic);
+        $dumpvars(0, tb_game_logic);
         $display("\nSetup");
         clk = 0;
         $display("clk: ", clk);
-        hang_up = 1;
-        $display("hang_up: ", hang_up);
         difficulty = 4'd5;
         $display("difficulty: ", difficulty);
         phone_in = 1;
+        $display("phone_in: ", phone_in);
         #2;
+
+        for (int i = 0; i < 10; i++) begin
+            phone_in = 1;
+            #5;
+            phone_in = 0;
+            #5;
+            $display("Cycle____\nnew_input: ",new_input);
+        end
+        phone_in = 1;
+        #100;
+        $display("ALL DONE!");
+
 
         $finish;
     end
