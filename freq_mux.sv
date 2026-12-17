@@ -7,8 +7,8 @@
 
 module freq_mux (
     input logic [3:0] number,
-    output logic [15:0] freq_div_1,
-    output logic [15:0] freq_div_2
+    output logic [12:0] freq_div_1,
+    output logic [12:0] freq_div_2
 );
     // Formula: freq_div = 0.5 * 48MHz / (desired tone frequency)
     
@@ -56,8 +56,8 @@ module freq_mux (
         end
         default: begin
             // will not play a sound
-            freq_div_1 = 16'hFFFF;
-            freq_div_2 = 16'hFFFF;
+            freq_div_1 = '1;
+            freq_div_2 = '1;
         end
         endcase
     end

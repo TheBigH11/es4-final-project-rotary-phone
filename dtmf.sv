@@ -5,28 +5,25 @@
 
 module dtmf (
     input logic clk,
-    input logic enable,
     input logic [3:0] num,
     output logic sound
 );
 
 logic sound_high;
 logic sound_low;
-logic [15:0] freq_div_low;
-logic [15:0] freq_div_high;
+logic [12:0] freq_div_low;
+logic [12:0] freq_div_high;
 assign sound = sound_high | sound_low;
 // assign sound = sound_high;
 
 square_wave square_wave_high (
     .clk(clk),
-    .enable(enable),
     .freq_div(freq_div_high),
     .sound(sound_high)
 );
 
 square_wave square_wave_low (
     .clk(clk),
-    .enable(enable),
     .freq_div(freq_div_low),
     .sound(sound_low)
 );

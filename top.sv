@@ -60,16 +60,8 @@ sevseg input_num (
     .leds(sevseg_leds)
 );
 
-// square_wave sound_out (
-//     .clk(clk_top), //
-//     .enable(1'b1),
-//     .sound(sound),
-//     .freq_div(16'hFFFF)
-// );
-
 dtmf sound_out (
     .clk(clk_top),
-    .enable(~hang_up),
     .sound(sound),
     .num(input_digit)
 );
