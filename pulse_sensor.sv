@@ -33,8 +33,6 @@ always_ff @(posedge clk) begin
             out <= num;
             num <= 0;
             new_input <= 1;
-        end else if (new_input == 1) begin
-            new_input <= 0;
         end
         if (previous == 0) begin
         // Check if the reciever has been put down
@@ -47,6 +45,10 @@ always_ff @(posedge clk) begin
         previous[0] <= in;
     end
     counter <= counter + 1;
+
+    // This shit only supposed to be on for one pulse
+    if (new_input == 1) new_input <= 0;
+
     // Reset
     if (reset) begin
         //$display("\nRESET\n");
