@@ -78,7 +78,7 @@ game_logic #(
     .level_len(5) // How many bits of level do we have
 ) u_game_logic (
     .clk(clock_out), // clk
-    .start(hang_up), // Tells the game to start
+    .start(~hang_up), // Tells the game to start
     // TODO: Test
     .difficulty(4'd9),
     // .difficulty(diff), // Current difficulty
