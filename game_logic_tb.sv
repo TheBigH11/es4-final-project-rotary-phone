@@ -29,21 +29,46 @@ module tb_game_logic;
     always begin
         #1;
         clk = ~clk;
+        // $display("clk: ", clk);
     end
 
     initial begin
         //$dumpvars(0, tb_game_logic);
         difficulty = 4'd1;
-        start = 0; #10;
-        $display("clk: ", clk);
-        $display("start: ", start);
         $display("difficulty: ", difficulty);
+        clk = 0;
+        $display("clk: ", clk);
+        
+        $display("\nPrestart");
+        start = 0; #10;
+        $display("start: ", start);
         $display("player: ", player);
         $display("new_input: ", new_input);
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
         #1;
+
+        $display("\nStarting");
+        start = 1; #10;
+        $display("start: ", start);
+        $display("player: ", player);
+        $display("new_input: ", new_input);
+        $display("start_level: ", start_level); 
+        $display("current: ", current);
+        $display("correct: ", correct);
+        #1;
+
+        $display("\nNew input");
+        new_input = 1; #10;
+        $display("start: ", start);
+        $display("player: ", player);
+        $display("new_input: ", new_input);
+        $display("start_level: ", start_level); 
+        $display("current: ", current);
+        $display("correct: ", correct);
+        #1;
+
         $finish;
     end
 endmodule
