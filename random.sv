@@ -7,7 +7,7 @@ module random #(parameter size=4) (
     output logic [size-1:0] data = '0
 );
     always_ff @(posedge clk) begin
-        if (data == difficulty) data <= 0;
+        if (data >= difficulty) data <= 0;
         else data <= data + 1; 
     end
 endmodule

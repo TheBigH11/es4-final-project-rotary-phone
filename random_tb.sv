@@ -14,14 +14,18 @@ module tb_random;
     always begin
         #1;
         clk = ~clk;
+        $display("data: ", data);
     end
 
     initial begin
         clk = 0;
-        difficulty = 1;
+        difficulty = 5;
+        $display("difficulty: ", difficulty);
         #10;
-        $display("data: ", data);
-
+        difficulty = 3;
+        $display("difficulty: ", difficulty);
+        #10;
+        
         $finish;
     end
 endmodule
