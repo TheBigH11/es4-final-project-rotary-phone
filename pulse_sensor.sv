@@ -17,8 +17,10 @@ logic [COUNTER_WIDTH-1:0] counter = 0; // 22 bits Should give a frequency of 45.
 logic [3:0] num = 0;
 
 always_ff @(posedge clk) begin
+    // $display("counter: ", counter);
+    $display("previous: ", previous, ", num: ", num, ", new_input: ", new_input);
     if (counter == 0) begin
-         // On a falling edge pulse, increase number
+        // On a falling edge pulse, increase number
         if ((previous[0] == 1) & ~in) begin
             num <= num + 1;
         end
@@ -47,6 +49,7 @@ always_ff @(posedge clk) begin
     counter <= counter + 1;
     // Reset
     if (reset) begin
+        //$display("\nRESET\n");
         out <= 4'hA;
         num <= 0;
         counter <= 0;

@@ -18,7 +18,7 @@ module tb_game_logic;
         .PREV_WIDTH(10)
     ) num_input (
     .in(phone_in),
-    .clk(clock_out),
+    .clk(clk),
     .out(input_digit),
     .hang_up(hang_up),
     .new_input(new_input),
@@ -58,25 +58,48 @@ module tb_game_logic;
         $display("\nSetup");
         clk = 0;
         $display("clk: ", clk);
-        difficulty = 4'd5;
+        difficulty = 4'd1;
         $display("difficulty: ", difficulty);
         phone_in = 1;
         $display("phone_in: ", phone_in);
         $display("start_level: ", start_level);
         #20;
 
-        for (int j = 1; j <= 10; j++) begin
-            for (int i = 0; i < j; i++) begin
-                phone_in = 1;
-                #5;
-                phone_in = 0;
-                #5;
-                //$display("Cycle____");
-            end
+        // Output 1
+        for (int i = 0; i < 1; i++) begin
             phone_in = 1;
-            #100;
-            //$display("ALL DONE!");
+            #5;
+            phone_in = 0;
+            #5;
+            //$display("Cycle____");
         end
+        phone_in = 1;
+        #100;
+        $display("ALL DONE!");
+
+    // Round 1
+        for (int i = 0; i < 10; i++) begin
+            phone_in = 1;
+            #5;
+            phone_in = 0;
+            #5;
+            //$display("Cycle____");
+        end
+        phone_in = 1;
+        #100;
+        $display("ALL DONE!");
+
+    // Round 2
+        for (int i = 0; i < 10; i++) begin
+            phone_in = 1;
+            #5;
+            phone_in = 0;
+            #5;
+            //$display("Cycle____");
+        end
+        phone_in = 1;
+        #100;
+        $display("ALL DONE!");
 
         phone_in = 0;
         #200;
