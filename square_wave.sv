@@ -1,5 +1,6 @@
 // Henry Matchett
-// 2026
+// Dec. 2026
+// Generates a square wave using a 48MHz input clock and an input frequency divider
 
 module square_wave (
     input logic clk, // 48MHz clock

@@ -1,3 +1,8 @@
+// Henry Matchett
+// Dec. 2026
+// Combines two square waves to produce the correct DTMF noise for an input
+// number by using freq_mux to look up the corresponding frequency dividers
+
 module dtmf (
     input logic clk,
     input logic enable,
