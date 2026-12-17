@@ -34,34 +34,34 @@ module tb_game_logic;
 
     initial begin
         //$dumpvars(0, tb_game_logic);
-        difficulty = 4'd1;
-        $display("difficulty: ", difficulty);
         clk = 0;
         $display("clk: ", clk);
-        
-        $display("\nPrestart");
-        start = 0; #10;
+        start = 0;
         $display("start: ", start);
+        difficulty = 4'd5;
+        $display("difficulty: ", difficulty);
+        player = 4'd10;
         $display("player: ", player);
+        new_input = 0;
         $display("new_input: ", new_input);
+
+        $display("\nInitial conditions"); #10;
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
         #1;
 
-        $display("\nStarting");
-        start = 1; #10;
+        start = 1;
+        $display("\nStarting"); #10;
         $display("start: ", start);
-        $display("player: ", player);
-        $display("new_input: ", new_input);
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
         #1;
 
-        $display("\nNew input");
-        new_input = 1; #10;
-        $display("start: ", start);
+        player = 4'd1;
+        new_input = 1;
+        $display("\nNew input");  #10;
         $display("player: ", player);
         $display("new_input: ", new_input);
         $display("start_level: ", start_level); 
