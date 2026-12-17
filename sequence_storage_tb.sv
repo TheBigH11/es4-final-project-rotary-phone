@@ -45,17 +45,8 @@ module tb_sequence_storage;
         #1;
 
         $display("\nFirst");
-        w_once = 1; #10;    
-        $display("current: ", current);
-        $display("wr: ", wr);
-        $display("lu_addr: ", lu_addr);
-        $display("write: ", write);
-        #1;
-
-        $display("\nIs the second address being accessed?");
-        w_once = 0;
-        cur_addr = lu_addr;
-        #10;
+        w_once = 1; #10;
+        $display("cur_addr: ", cur_addr);
         $display("current: ", current);
         $display("wr: ", wr);
         $display("lu_addr: ", lu_addr);
