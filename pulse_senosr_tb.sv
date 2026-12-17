@@ -38,26 +38,20 @@ module tb_pulse_sensor;
         #5;
         reset = 0;
         #20;
-        for (i = 0; i < 3; i++) begin
-            in = 1;
-            #5;
-            in = 0;
-            #5;
-            $display("Cycle____");
-        end
-        in = 1;
-        #100;
-        $display("ALL DONE!");
 
-        for (i = 0; i < 7; i++) begin
+        for (int j = 1; j <= 10; j++) begin
+            for (i = 0; i < j; i++) begin
+                in = 1;
+                #5;
+                in = 0;
+                #5;
+                $display("Cycle____");
+            end
             in = 1;
-            #5;
-            in = 0;
-            #5;
-            $display("Cycle____");
+            #100;
+            $display("ALL DONE!");
         end
-        in = 1;
-        #200;
+
         in = 0;
         #200;
         $finish;
