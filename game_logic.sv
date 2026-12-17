@@ -28,8 +28,9 @@ module game_logic #(parameter level_len=6) (
     logic [level_len-1:0] cur_addr;
     logic playing = 0;
 
-    // This should be 22, I'm changing it for testing
-    logic [2:0] hold_clk = 0;
+    // This should be [22:0], I'm changing it for testing
+    logic [22:0] hold_clk = 0;
+    logic first = 0;
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
@@ -38,9 +39,12 @@ module game_logic #(parameter level_len=6) (
                 and then turn itself off when the sequence is done */
             if (start_level && i < level) begin
                 if (hold_clk == 0) begin
-                    correct <= 2'b00;
-                    i <= i + 1;
-                    cur_addr <= i;
+                    if (~first) begin
+                        correct <= 2'b00;
+                        i <= i + 1;
+                        cur_addr <= i;
+                    end
+                    else first <= 0;
                 end
             end
             /*  Ends the loop if it's gone through everything 
@@ -86,6 +90,7 @@ module game_logic #(parameter level_len=6) (
                 hold_clk <= 0;
                 start_level <= 1;
                 i <= 'b0;
+                first <= 1;
             end
         end
     end
