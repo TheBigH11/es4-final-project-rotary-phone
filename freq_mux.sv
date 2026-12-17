@@ -1,8 +1,17 @@
+// frequency divider multiplexer module.
+// Given a number 0-9, outputs the two frequency divider values neccessary
+// to produce the corresponding DTMF tone.
+// If a number greater than 9 is entered, the ouptut frequency dividers will
+// not play any sound.
+// Asssumes a 48 MHz clock is used for audio.
+
 module freq_mux (
     input [3:0] number,
     output [15:0] freq_div_1,
     output [15:0] freq_div_2
 );
+    // Formula: freq_div = 0.5 * 48MHz / (desired tone frequency)
+    
     always_comb begin
         case(number)
         0: begin
