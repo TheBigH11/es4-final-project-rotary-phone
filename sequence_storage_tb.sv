@@ -15,7 +15,7 @@ module tb_sequence_storage;
         .w_once(w_once), 
         .cur_addr(cur_addr), 
         .difficulty(difficulty),
-        .current(current),
+        .current(current)
         // .wr(wr),
         // .lu_addr(lu_addr),
         // .write(write)

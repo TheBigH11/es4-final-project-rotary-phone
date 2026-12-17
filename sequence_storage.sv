@@ -4,7 +4,7 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
     input logic w_once,
     input logic [addr_len-1:0] cur_addr,
     input logic [3:0] difficulty,
-    output logic [data_len-1:0] current,
+    output logic [data_len-1:0] current
     //TEST CODE
     // output logic wr,
     // output logic [addr_len-1:0] lu_addr = 'b0,
