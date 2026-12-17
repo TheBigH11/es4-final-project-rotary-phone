@@ -29,15 +29,18 @@ module game_logic #(parameter level_len=6) (
     logic playing = 0;
 
     // This should be [22:0], I'm changing it for testing
-    logic [22:0] hold_clk = 0;
+    logic /*[22:0]*/ hold_clk = 0;
     logic first = 0;
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
+        $display("I know this will be ugly but I have to check: ", playing);
         if (playing) begin
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
+            $display("start_level: ", start_level, ", i: ", i, ", level: ", level);
             if (start_level && i < level) begin
+                $display("hold_clk: ", hold_clk);
                 if (hold_clk == 0) begin
                     if (~first) begin
                         correct <= 2'b00;
@@ -59,11 +62,14 @@ module game_logic #(parameter level_len=6) (
             // User input section
             else begin
                 // Make sure we're not working with a stale input
+                $display("fuck, fuck, new_input: ", new_input);
                 if (new_input) begin
                     // If the player input matches the current digit
+                    $display("player: ", player, ", current: ", current);
                     if (player == current) begin
                         // If the end of the level is reached, move to the next level
                         correct <= 2'b01;
+                        $display("correct is 1 after this: ", correct);
                         if (cur_addr == level) begin
                             // I want to set the w_once to be on (maybe it should just be start_level)
                             start_level <= 1'b1;
@@ -76,6 +82,7 @@ module game_logic #(parameter level_len=6) (
                     else begin
                         // Output loss
                         correct <= 2'b10;
+                        $display("correct is 2 after this: ", correct);
                         playing <= 1'b0;
                     end
                 end

@@ -73,7 +73,6 @@ module tb_game_logic;
 
         player = current;
         new_input = 1; #2;
-        new_input = 0;
         $display("\nFirst level");  #20;
         $display("player: ", player);
         $display("new_input: ", new_input);
@@ -83,10 +82,10 @@ module tb_game_logic;
         $display("level: ", level);
         $display("i: ", i);
         #2;
+        new_input = 0;
 
         player = 4'd10;
         new_input = 1; #2;
-        new_input = 0;
         $display("\nSecond level");  #10;
         $display("player: ", player);
         $display("new_input: ", new_input);
@@ -96,6 +95,7 @@ module tb_game_logic;
         $display("level: ", level);
         $display("i: ", i);
         #2;
+        new_input = 0;
 
         $finish;
     end
