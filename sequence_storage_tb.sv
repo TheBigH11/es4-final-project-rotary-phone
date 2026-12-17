@@ -4,9 +4,9 @@ module tb_sequence_storage;
     logic [4:0] cur_addr;
     logic [3:0] difficulty;
     logic [3:0] current;
-    logic wr;
-    logic [4:0] lu_addr;
-    logic [3:0] write;
+    // logic wr;
+    // logic [4:0] lu_addr;
+    // logic [3:0] write;
 
     sequence_storage #(
         .data_len(4), .addr_len(5)
@@ -16,9 +16,9 @@ module tb_sequence_storage;
         .cur_addr(cur_addr), 
         .difficulty(difficulty),
         .current(current),
-        .wr(wr),
-        .lu_addr(lu_addr),
-        .write(write)
+        // .wr(wr),
+        // .lu_addr(lu_addr),
+        // .write(write)
     );
 
     always begin
@@ -39,18 +39,18 @@ module tb_sequence_storage;
         $display("cur_addr: ", cur_addr);
         $display("difficutly: ", difficulty);
         $display("current: ", current);
-        $display("wr: ", wr);
-        $display("lu_addr: ", lu_addr);
-        $display("write: ", write);
+        // $display("wr: ", wr);
+        // $display("lu_addr: ", lu_addr);
+        // $display("write: ", write);
         #1;
 
         $display("\nFirst");
         w_once = 1; #10;
         $display("cur_addr: ", cur_addr);
         $display("current: ", current);
-        $display("wr: ", wr);
-        $display("lu_addr: ", lu_addr);
-        $display("write: ", write);
+        // $display("wr: ", wr);
+        // $display("lu_addr: ", lu_addr);
+        // $display("write: ", write);
         #1;
 
         $finish;
