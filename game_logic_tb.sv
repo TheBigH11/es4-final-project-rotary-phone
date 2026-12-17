@@ -62,48 +62,6 @@ module tb_game_logic;
         phone_in = 1;
         #2;
 
-        $display("\nInitial conditions"); #10;
-        $display("start_level: ", start_level); 
-        $display("current: ", current);
-        $display("correct: ", correct);
-        $display("level: ", level);
-        $display("i: ", i);
-        #2;
-
-        start = 1;
-        $display("\nStarting"); #10;
-        $display("start: ", start);
-        $display("start_level: ", start_level); 
-        $display("current: ", current);
-        $display("correct: ", correct);
-        $display("level: ", level);
-        $display("i: ", i);
-        #2;
-
-        $display("\nFirst level");  #20;
-        $display("player: ", player);
-        $display("new_input: ", new_input);
-        $display("start_level: ", start_level); 
-        $display("current: ", current);
-        $display("correct: ", correct);
-        $display("level: ", level);
-        $display("i: ", i);
-        #2;
-        new_input = 0;
-
-        player = 4'd10;
-        new_input = 1; #2;
-        $display("\nSecond level");  #10;
-        $display("player: ", player);
-        $display("new_input: ", new_input);
-        $display("start_level: ", start_level); 
-        $display("current: ", current);
-        $display("correct: ", correct);
-        $display("level: ", level);
-        $display("i: ", i);
-        #2;
-        new_input = 0;
-
         $finish;
     end
 endmodule
