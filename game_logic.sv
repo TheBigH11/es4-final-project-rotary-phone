@@ -16,15 +16,20 @@ module game_logic #(parameter level_len=6) (
     input logic [3:0] difficulty, // Current difficulty
     input logic [3:0] player, // Player input
     input logic new_input, // Is this input new?
-    output logic start_level, // Is the level currently starting
+    output logic start_level = '0, // Is the level currently starting
     output logic [3:0] current, // Current accessed thing in RAM
-    output logic [1:0] correct = 2'b0 // Was the last input correct
+    output logic [1:0] correct = 2'b0, // Was the last input correct
+
+    // TEST CODE
+    output logic [level_len-1:0] level = '0,
+    output logic [level_len-1:0] i = '0
 );
     // I should pipe down level to the seqence storage
-    logic [level_len-1:0] i, level, cur_addr;
+    logic [level_len-1:0] cur_addr;
     logic playing = 0;
 
-    logic [22:0] hold_clk = 0;
+    // This should be 22, I'm changing it for testing
+    logic [2:0] hold_clk = 0;
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin

@@ -7,6 +7,9 @@ module tb_game_logic;
     logic [3:0] current; // Current accessed thing in RAM
     logic [1:0] correct; // Was the last input correct
 
+    logic [4:0] level;
+    logic [4:0] i;
+
     game_logic #(
         .level_len(5) // How many bits of level do we have
     ) game_logic_tb (
@@ -23,7 +26,10 @@ module tb_game_logic;
         /*  TODO: test this */
         .current(current), // Current accessed thing in RAM
         /*  TODO: Check that this is working */
-        .correct(correct) // Was the last input correct
+        .correct(correct), // Was the last input correct
+
+        .level(level),
+        .i(i)
     );
 
     always begin
@@ -34,6 +40,7 @@ module tb_game_logic;
 
     initial begin
         //$dumpvars(0, tb_game_logic);
+        $display("\nSetup");
         clk = 0;
         $display("clk: ", clk);
         start = 0;
@@ -44,12 +51,15 @@ module tb_game_logic;
         $display("player: ", player);
         new_input = 0;
         $display("new_input: ", new_input);
+        #2;
 
         $display("\nInitial conditions"); #10;
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
-        #1;
+        $display("level: ", level);
+        $display("i: ", i);
+        #2;
 
         start = 1;
         $display("\nStarting"); #10;
@@ -57,17 +67,35 @@ module tb_game_logic;
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
-        #1;
+        $display("level: ", level);
+        $display("i: ", i);
+        #2;
 
         player = 4'd1;
-        new_input = 1;
-        $display("\nNew input");  #10;
+        new_input = 1; #2;
+        new_input = 0;
+        $display("\nFirst level");  #10;
         $display("player: ", player);
         $display("new_input: ", new_input);
         $display("start_level: ", start_level); 
         $display("current: ", current);
         $display("correct: ", correct);
-        #1;
+        $display("level: ", level);
+        $display("i: ", i);
+        #2;
+
+        player = 4'd1;
+        new_input = 1; #2;
+        new_input = 0;
+        $display("\nSecond level");  #10;
+        $display("player: ", player);
+        $display("new_input: ", new_input);
+        $display("start_level: ", start_level); 
+        $display("current: ", current);
+        $display("correct: ", correct);
+        $display("level: ", level);
+        $display("i: ", i);
+        #2;
 
         $finish;
     end
