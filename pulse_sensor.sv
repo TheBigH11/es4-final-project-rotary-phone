@@ -8,13 +8,13 @@ module pulse_sensor #( parameter COUNTER_WIDTH=20, parameter PREV_WIDTH=20 ) (
     input logic clk,
     input logic reset,
     output logic hang_up,
-    output logic [3:0] out,
+    output logic [3:0] out = 4'hA,
     output logic new_input
 );
 
-logic [PREV_WIDTH-1:0] previous; // keeps track of nth previous states -> only reset when all are high
-logic [COUNTER_WIDTH-1:0] counter; // 22 bits Should give a frequency of 45.77Hz, rotary phone sends at 9.6Hz
-logic [3:0] num;
+logic [PREV_WIDTH-1:0] previous = '1; // keeps track of nth previous states -> only reset when all are high
+logic [COUNTER_WIDTH-1:0] counter = 0; // 22 bits Should give a frequency of 45.77Hz, rotary phone sends at 9.6Hz
+logic [3:0] num = 0;
 
 always_ff @(posedge clk) begin
     if (counter == 0) begin
