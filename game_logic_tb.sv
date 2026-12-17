@@ -64,18 +64,22 @@ module tb_game_logic;
         $display("phone_in: ", phone_in);
         #2;
 
-        for (int i = 0; i < 10; i++) begin
-            phone_in = 1;
-            #5;
-            phone_in = 0;
-            #5;
-            $display("Cycle____\nnew_input: ",new_input);
+        for (int j = 1; j <= 10; j++) begin
+            for (int i = 0; i < j; i++) begin
+                in = 1;
+                #5;
+                in = 0;
+                #5;
+                $display("Cycle____");
+            end
+            in = 1;
+            #100;
+            $display("ALL DONE!");
         end
-        phone_in = 1;
-        #100;
-        $display("ALL DONE!");
 
-
+        phone_in = 0;
+        #200;
+        
         $finish;
     end
 endmodule
