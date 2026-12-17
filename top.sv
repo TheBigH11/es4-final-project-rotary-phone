@@ -69,7 +69,7 @@ sevseg input_num (
 
 dtmf sound_out (
     .clk(clk_top),
-    .enable(1'b1),
+    .enable(~hang_up),
     .sound(sound),
     .num(input_digit)
 );
