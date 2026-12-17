@@ -62,19 +62,20 @@ module tb_game_logic;
         $display("difficulty: ", difficulty);
         phone_in = 1;
         $display("phone_in: ", phone_in);
-        #2;
+        $display("start_level: ", start_level);
+        #20;
 
         for (int j = 1; j <= 10; j++) begin
             for (int i = 0; i < j; i++) begin
-                in = 1;
+                phone_in = 1;
                 #5;
-                in = 0;
+                phone_in = 0;
                 #5;
-                $display("Cycle____");
+                //$display("Cycle____");
             end
-            in = 1;
+            phone_in = 1;
             #100;
-            $display("ALL DONE!");
+            //$display("ALL DONE!");
         end
 
         phone_in = 0;

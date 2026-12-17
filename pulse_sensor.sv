@@ -9,7 +9,7 @@ module pulse_sensor #( parameter COUNTER_WIDTH=20, parameter PREV_WIDTH=20 ) (
     input logic reset,
     output logic hang_up,
     output logic [3:0] out = 4'hA,
-    output logic new_input
+    output logic new_input = 0
 );
 
 logic [PREV_WIDTH-1:0] previous = '1; // keeps track of nth previous states -> only reset when all are high
