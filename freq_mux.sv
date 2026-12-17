@@ -6,9 +6,9 @@
 // Asssumes a 48 MHz clock is used for audio.
 
 module freq_mux (
-    input [3:0] number,
-    output [15:0] freq_div_1,
-    output [15:0] freq_div_2
+    input logic [3:0] number,
+    output logic [15:0] freq_div_1,
+    output logic [15:0] freq_div_2
 );
     // Formula: freq_div = 0.5 * 48MHz / (desired tone frequency)
     
