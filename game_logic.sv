@@ -34,6 +34,19 @@ module game_logic #(parameter level_len=6) (
     logic [1:0] hold_clk = 0;
     logic first = 1;
 
+    /*  TODO: Look into this
+        Idea: What if we have a always_ff statement that updates each of the variabels
+        that are supposed to update with hold_clk */
+    always_ff @(posedge hold_clk[23]) begin
+        correct <= next_correct;
+        i <= next_i;
+        cur_addr <= next_cur_addr;
+        start_level <= next_start_level;
+        level <= next_level;
+        playing <= next_playing;
+        first <= next_first;
+    end
+
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
         //$display("I know this will be ugly but I have to check: ", playing);
@@ -43,15 +56,13 @@ module game_logic #(parameter level_len=6) (
             //$display("start_level: ", start_level, ", i: ", i, ", level: ", level);
             if (start_level && i <= level) begin
                 //$display("hold_clk: ", hold_clk);
-                if (hold_clk == 0) begin
-                    if (~first) begin
-                        //$display("correct Prompt: ", correct, " -> 3");
-                        correct <= 2'b11; // This is the prompt color
-                        i <= i + 1;
-                        cur_addr <= i;
-                    end
-                    else first <= 0;
+                if (~first) begin
+                    //$display("correct Prompt: ", correct, " -> 3");
+                    next_correct <= 2'b11; // This is the prompt color
+                    next_i <= i + 1;
+                    next_cur_addr <= i;
                 end
+                else next_first <= 0;
             end
             /*  Ends the loop if it's gone through everything 
                 (Puts start_level down and resets curr_addr) */
