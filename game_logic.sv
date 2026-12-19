@@ -122,7 +122,7 @@ module game_logic #(parameter level_len=6) (
         .clk(clk), 
         .w_once(start_level), 
         .cur_addr(cur_addr), 
-        .current(current), 
-        .difficulty(difficulty)
+        .difficulty(difficulty),
+        .current(current)
     );
 endmodule
