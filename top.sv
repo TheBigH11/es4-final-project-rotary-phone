@@ -79,16 +79,12 @@ game_logic #(
 ) u_game_logic (
     .clk(clock_out), // clk
     .start(~hang_up), // Tells the game to start
-    // TODO: Test
     .difficulty(4'd9),
     // .difficulty(diff), // Current difficulty
-    // TODO: Test
     .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
-    /*  TODO: test this */
     .current(prompt_digit), // Current accessed thing in RAM
-    /*  TODO: Check that this is working */
     .correct(bg_color) // Was the last input correct
 );
 

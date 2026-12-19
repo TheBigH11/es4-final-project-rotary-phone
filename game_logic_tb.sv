@@ -30,17 +30,11 @@ module tb_game_logic;
     ) game_logic_tb (
         .clk(clk), // clk
         .start(~hang_up), // Tells the game to start
-        // TODO: Test
         .difficulty(difficulty), // Current difficulty
-        // TODO: Test
         .player(input_digit), // Player's most recent input
-        // TODO: Test
         .new_input(new_input), // Is the input new
-        // TODO: Test
         .start_level(start_level), // Is the level currently starting
-        /*  TODO: test this */
         .current(current), // Current accessed thing in RAM
-        /*  TODO: Check that this is working */
         .correct(correct), // Was the last input correct
 
         .level(level),
