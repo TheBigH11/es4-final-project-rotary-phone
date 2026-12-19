@@ -123,6 +123,7 @@ module game_logic #(parameter level_len=6) (
         .w_once(start_level), 
         .cur_addr(cur_addr), 
         .difficulty(difficulty),
+        .reset(~playing), // This should work, we want to reset on loss
         .current(current)
     );
 endmodule
