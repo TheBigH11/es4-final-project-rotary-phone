@@ -50,7 +50,7 @@ rotary_encoder encoder (
 );
 
 sevseg input_num (
-    .in(/*start_level ?*/ prompt_digit /*: input_digit*/),
+    .in(start_level ? prompt_digit : input_digit),
     .leds(sevseg_leds)
 );
 
