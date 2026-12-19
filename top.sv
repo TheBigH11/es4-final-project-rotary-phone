@@ -30,6 +30,8 @@ logic [1:0] bg_color;
 logic start_level;
 logic [3:0] prompt_digit;
 
+logic [3:0] digit;
+
 mypll u_pll(clock_in, clock_out, locked);
 
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
@@ -50,7 +52,7 @@ rotary_encoder encoder (
 );
 
 sevseg input_num (
-    .in(start_level ? prompt_digit : input_digit),
+    .in(digit),
     .leds(sevseg_leds)
 );
 
@@ -69,7 +71,7 @@ vga u_vga(
 pattern_gen u_pattern_gen(
     .row(row),
     .col(col),
-    .digit(start_level ? prompt_digit : input_digit),
+    .digit(digit),
     .bg_color(bg_color),
     .rgb(rgb)
 );
@@ -85,7 +87,8 @@ game_logic #(
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
     .current(prompt_digit), // Current accessed thing in RAM
-    .correct(bg_color) // Was the last input correct
+    .correct(bg_color), // Was the last input correct
+    .digit(digit)
 );
 
 endmodule
