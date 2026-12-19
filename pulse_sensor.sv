@@ -18,7 +18,7 @@ logic [3:0] num = 0;
 
 always_ff @(posedge clk) begin
     // $display("counter: ", counter);
-    $display("previous: ", previous, ", num: ", num, ", new_input: ", new_input);
+    //$display("previous: ", previous, ", num: ", num, ", new_input: ", new_input);
     if (counter == 0) begin
         // On a falling edge pulse, increase number
         if ((previous[0] == 1) & ~in) begin

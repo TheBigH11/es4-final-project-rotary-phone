@@ -65,56 +65,50 @@ module tb_game_logic;
         $display("start_level: ", start_level);
         #20;
 
-        // Output 1
-        for (int i = 0; i < 1; i++) begin
-            phone_in = 1;
-            #5;
-            phone_in = 0;
-            #5;
-            //$display("Cycle____");
+    // Game 1
+        for (int i = 0; i < 10; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
         end
-        phone_in = 1;
-        #100;
-        $display("ALL DONE!");
+        phone_in = 1; #100;
 
+    // Game 2
     // Round 1
-        for (int i = 0; i < 2; i++) begin
-            phone_in = 1;
-            #5;
-            phone_in = 0;
-            #5;
-            //$display("Cycle____");
+        for (int i = 0; i < 7; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
         end
-        phone_in = 1;
-        #100;
-        $display("ALL DONE!");
+        phone_in = 1; #100;
 
     // Round 2
-        for (int i = 0; i < 2; i++) begin
-            phone_in = 1;
-            #5;
-            phone_in = 0;
-            #5;
-            //$display("Cycle____");
+        for (int i = 0; i < 7; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
         end
-        phone_in = 1;
-        #100;
-        $display("ALL DONE!");
+        phone_in = 1; #100;
 
-        for (int i = 0; i < 5; i++) begin
-            phone_in = 1;
-            #5;
-            phone_in = 0;
-            #5;
-            //$display("Cycle____");
+        for (int i = 0; i < 2; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
         end
-        phone_in = 1;
-        #100;
-        $display("ALL DONE!");
+        phone_in = 1; #100;
+
+        // fail intentionally
+        for (int i = 0; i < 1; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
+        end
+        phone_in = 1; #100;
+
+    // Game 3
+        for (int i = 0; i < 5; i++) begin
+            phone_in = 1; #5;
+            phone_in = 0; #5;
+        end
+        phone_in = 1; #100;
 
     // End of the stuff
-        phone_in = 0;
-        #200;
+        phone_in = 0; #200;
         
         $finish;
     end
