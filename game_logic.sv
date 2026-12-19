@@ -22,22 +22,31 @@ module game_logic #(parameter level_len=6) (
 
     // TEST CODE
     output logic [level_len-1:0] level = '0,
-    output logic [level_len-1:0] i = '0
+    output logic [level_len-1:0] i = '0,
+    output logic hold_clk_top 
 );
     // I should pipe down level to the seqence storage
-    logic [level_len-1:0] cur_addr;
+    logic [level_len-1:0] cur_addr = 0, next_cur_addr = 0;
     // logic [level_len-1:0] level = '0;
+    logic [level_len-1:0] next_level = '0;
     // logic [level_len-1:0] i = '0;
-    logic playing = 0;
+    logic [level_len-1:0] next_i = '0;
+    logic playing = 0, next_playing = 0;
+
+    logic [1:0] next_correct = 2'b0;
+    logic next_start_level = 0;
 
     // TODO This should be [23:0], I'm changing it for testing
     logic [1:0] hold_clk = 0;
+    assign hold_clk_top = hold_clk[1];
     logic first = 1;
+    logic next_first = 1;
 
     /*  TODO: Look into this
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
-    always_ff @(posedge hold_clk[23]) begin
+    // TODO this should be hold_clk[23]
+    always_ff @(posedge hold_clk[1]) begin
         correct <= next_correct;
         i <= next_i;
         cur_addr <= next_cur_addr;
@@ -104,11 +113,21 @@ module game_logic #(parameter level_len=6) (
             // This block will execute each tick if the game is lost
             if (start) begin
                 playing <= 1'b1;
+                next_playing <= 1'b1;
+                
                 level <= 'b0;
+                next_level <= 'b0;
+                
                 hold_clk <= 0;
+                
                 start_level <= 1;
+                next_start_level <=1;
+                
                 i <= 'b0;
+                next_i <= 'b0;
+
                 first <= 1;
+                next_first <= 1;
             end
         end
     end
