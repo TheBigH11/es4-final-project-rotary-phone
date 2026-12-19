@@ -6,6 +6,7 @@ module tb_game_logic;
     logic start_level, next_start_level; // Is the level currently starting
     logic [3:0] current; // Current accessed thing in RAM
     logic [1:0] correct; // Was the last input correct
+    logic [3:0] digit;
     
     // Phone shit
     logic phone_in;
@@ -14,9 +15,6 @@ module tb_game_logic;
     logic [4:0] i;
     logic hold_clk_top;
 
-    // TODO This is for the vga
-    logic [3:0] digit;
-    assign digit = start_level ? current : input_digit;
 
     pulse_sensor #(
         .COUNTER_WIDTH(1),
@@ -41,6 +39,7 @@ module tb_game_logic;
         .start_level(start_level), /*.next_start_level(next_start_level),*/ // Is the level currently starting
         .current(current), // Current accessed thing in RAM
         .correct(correct), // Was the last input correct
+        .digit(digit),
 
         .level(level),
         .i(i),
