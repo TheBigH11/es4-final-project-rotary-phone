@@ -41,7 +41,7 @@ module game_logic #(parameter level_len=6) (
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
             //$display("start_level: ", start_level, ", i: ", i, ", level: ", level);
-            if (start_level && i < level) begin
+            if (start_level && i <= level) begin
                 //$display("hold_clk: ", hold_clk);
                 if (hold_clk == 0) begin
                     if (~first) begin
