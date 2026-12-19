@@ -63,10 +63,8 @@ module game_logic #(parameter level_len=6) (
             /*  Ends the loop if it's gone through everything 
                 (Puts start_level down and resets curr_addr) */
             else if (start_level) begin
-                if (hold_clk == 0) begin
-                    start_level <= 1'b0;
-                    cur_addr <= 'b0;
-                end
+                next_start_level <= 1'b0;
+                next_cur_addr <= 'b0;
             end
             
             // User input section
@@ -76,28 +74,28 @@ module game_logic #(parameter level_len=6) (
                     // If the player input matches the current digit
                     if (player == current) begin
                         // If the end of the level is reached, move to the next level
-                        correct <= 2'b01;
+                        next_correct <= 2'b01;
                         if (cur_addr == level) begin
                             // I want to set the w_once to be on (maybe it should just be start_level)
-                            start_level <= 1'b1;
-                            i <= 'b0;
-                            level <= level + 1; // This will break if we get past max level?
+                            next_start_level <= 1'b1;
+                            next_i <= 'b0;
+                            next_level <= level + 1; // This will break if we get past max level?
                         end
                         // Move to the next address if that wasn't the end of the level
-                        else cur_addr <= cur_addr + 1;
+                        else next_cur_addr <= cur_addr + 1;
                     end
                     else begin
                         // Output loss
-                        correct <= 2'b10;
-                        playing <= 1'b0;
+                        next_correct <= 2'b10;
+                        next_playing <= 1'b0;
                     end
                     hold_clk <= 0;
                 end
                 if (hold_clk == 0) begin
                     if (~first) begin
-                        correct <= 2'b00;
+                        next_correct <= 2'b00;
                     end
-                    else first <= 0;
+                    else next_first <= 0;
                 end
             end
             hold_clk <= hold_clk + 1;
