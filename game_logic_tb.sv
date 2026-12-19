@@ -62,7 +62,7 @@ module tb_game_logic;
         phone_in = 1;
         $display("phone_in: ", phone_in);
         $display("start_level: ", start_level);
-        #20;
+        #100;
 
     // Game 1
         for (int i = 0; i < 10; i++) begin
@@ -73,14 +73,14 @@ module tb_game_logic;
 
     // Game 2
     // Round 1
-        for (int i = 0; i < 5; i++) begin
+        for (int i = 0; i < 7; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
         phone_in = 1; #100;
 
     // Round 2
-        for (int i = 0; i < 5; i++) begin
+        for (int i = 0; i < 7; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
@@ -92,6 +92,7 @@ module tb_game_logic;
         end
         phone_in = 1; #100;
 
+    // Round 3
         // fail intentionally
         for (int i = 0; i < 1; i++) begin
             phone_in = 1; #5;
