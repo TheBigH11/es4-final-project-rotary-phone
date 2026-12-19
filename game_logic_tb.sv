@@ -14,6 +14,10 @@ module tb_game_logic;
     logic [4:0] i;
     logic hold_clk_top;
 
+    // TODO This is for the vga
+    logic [3:0] digit;
+    assign digit = start_level ? current : input_digit;
+
     pulse_sensor #(
         .COUNTER_WIDTH(1),
         .PREV_WIDTH(10)

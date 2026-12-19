@@ -20,6 +20,8 @@ module game_logic #(parameter level_len=6) (
     output logic [3:0] current, // Current accessed thing in RAM
     output logic [1:0] correct = 2'b0, // Was the last input correct
 
+    output logic [3:0] digit, // This is for the vga, but on my time
+
     // TEST CODE
     output logic [level_len-1:0] level = '0,
     output logic [level_len-1:0] i = '0,
@@ -36,17 +38,19 @@ module game_logic #(parameter level_len=6) (
     logic [1:0] next_correct = 2'b0;
     logic next_start_level = 0;
 
-    // TODO This should be [23:0], I'm changing it for testing
-    logic [1:0] hold_clk = 0;
-    assign hold_clk_top = hold_clk[1];
     logic first = 1;
     logic next_first = 1;
+
+    logic [3:0] next_digit;
+    assign next_digit = start_level ? current : player;
 
     /*  TODO: Look into this
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
     // TODO this should be hold_clk[23]
-    always_ff @(posedge hold_clk[1]) begin
+    logic [2:0] hold_clk = 0;
+    assign hold_clk_top = hold_clk[2];
+    always_ff @(posedge hold_clk[2]) begin
         correct <= next_correct;
         i <= next_i;
         cur_addr <= next_cur_addr;
@@ -54,6 +58,7 @@ module game_logic #(parameter level_len=6) (
         level <= next_level;
         playing <= next_playing;
         first <= next_first;
+        digit <= next_digit;
     end
 
     // I think I need a drastically slower clock speed for this
