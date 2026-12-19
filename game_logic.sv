@@ -31,7 +31,7 @@ module game_logic #(parameter level_len=6) (
     logic playing = 0;
 
     // TODO This should be [23:0], I'm changing it for testing
-    logic [1:0] hold_clk = 0;
+    logic [23:0] hold_clk = 0;
     logic first = 1;
 
     // I think I need a drastically slower clock speed for this
