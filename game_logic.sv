@@ -42,7 +42,6 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     logic next_start_level = 0;
 
     logic first = 1;
-    // logic next_first = 1;
 
     logic [3:0] next_digit;
 
@@ -53,14 +52,13 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     logic [hold_clk_len:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
     always_ff @(posedge hold_clk[hold_clk_len]) begin
-        correct <= next_correct;
+        if (digit !== next_digit) correct <= next_correct;
         digit <= next_digit;        
         i <= next_i;
         cur_addr <= next_cur_addr;
         start_level <= next_start_level;
         level <= next_level;
         //playing <= next_playing;
-        // first <= next_first;
     end
 
     // I think I need a drastically slower clock speed for this
