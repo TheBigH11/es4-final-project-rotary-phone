@@ -1,4 +1,3 @@
-// Henry Matchett
 // Seven segment display module from ES4 Lab05
 
 module sevseg (

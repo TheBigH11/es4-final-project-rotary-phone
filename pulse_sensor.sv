@@ -1,5 +1,3 @@
-// Henry Matchett
-// Dec. 2026
 // Detects pulses (dips) in voltage and converts them to a number, updates on each new recognized number
 // Hang_up is high when the reciever is placed on the base
 
@@ -17,8 +15,6 @@ logic [COUNTER_WIDTH-1:0] counter = 0; // 22 bits Should give a frequency of 45.
 logic [3:0] num = 0;
 
 always_ff @(posedge clk) begin
-    // $display("counter: ", counter);
-    //$display("previous: ", previous, ", num: ", num, ", new_input: ", new_input);
     if (counter == 0) begin
         // On a falling edge pulse, increase number
         if ((previous[0] == 1) & ~in) begin
@@ -54,7 +50,6 @@ always_ff @(posedge clk) begin
 
     // Reset
     if (reset) begin
-        //$display("\nRESET\n");
         out <= 4'hA;
         num <= 0;
         counter <= 0;

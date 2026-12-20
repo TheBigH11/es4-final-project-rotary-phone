@@ -1,5 +1,3 @@
-// Henry Matchett
-// Dec. 2026
 // Testbench file for pulse_sensor
 // Works best when using a 1bit counter for the pulse_sensor counter_width
 
