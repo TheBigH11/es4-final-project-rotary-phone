@@ -33,6 +33,16 @@ SB_HFOSC #(
 .CLKHF(clk_top) // Clock output
 );
 
+// PLL
+logic locked;
+
+// Prompt gen
+logic [1:0] bg_color;
+logic start_level;
+logic [3:0] prompt_digit;
+
+logic [3:0] digit;
+
 mypll u_pll(clock_in, clock_out, locked);
 
 pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
@@ -57,7 +67,7 @@ push_button button (
 assign diff = 4'd5; // Temporary for testing
 
 sevseg input_num (
-    .in(input_digit),
+    .in(digit),
     .leds(sevseg_leds)
 );
 
@@ -67,9 +77,6 @@ dtmf sound_out (
     .num(input_digit),
     .trigger(new_input)
 );
-
-// PLL
-logic locked;
 
 // VGA
 logic [9:0] row;
@@ -82,14 +89,10 @@ vga u_vga(
     .col(col)
 );
 
-logic [1:0] bg_color;
-logic start_level;
-logic [3:0] prompt_digit;
-
 pattern_gen u_pattern_gen(
     .row(row),
     .col(col),
-    .digit(start_level ? prompt_digit : input_digit),
+    .digit(digit),
     .bg_color(bg_color),
     .rgb(rgb)
 );
@@ -98,17 +101,15 @@ game_logic #(
     .level_len(5) // How many bits of level do we have
 ) u_game_logic (
     .clk(clock_out), // clk
-    .start(hang_up), // Tells the game to start
-    // TODO: Test
-    .difficulty(diff), // Current difficulty
-    // TODO: Test
-  .player(input_digit), // Player's most recent input
+    .start(~hang_up), // Tells the game to start
+    .difficulty(4'd9),
+    // .difficulty(diff), // Current difficulty
+    .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting
-    /*  TODO: test this */
-  .current(prompt_digit), // Current accessed thing in RAM
-    /*  TODO: Check that this is working */
-    .correct(bg_color) // Was the last input correct
+    .current(prompt_digit), // Current accessed thing in RAM
+    .correct(bg_color), // Was the last input correct
+    .digit(digit)
 );
 
 endmodule
