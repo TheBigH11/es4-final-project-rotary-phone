@@ -6,15 +6,31 @@
 module dtmf (
     input logic clk,
     input logic [3:0] num,
+    input logic trigger,
     output logic sound
 );
 
 logic sound_high;
 logic sound_low;
+logic enable;
 logic [12:0] freq_div_low;
 logic [12:0] freq_div_high;
-assign sound = sound_high | sound_low;
-// assign sound = sound_high;
+logic [24:0] enable_counter;
+
+always_ff @(posedge clk) begin
+    if (trigger) begin
+        enable <= 1;
+    end
+    if (enable) begin
+        enable_counter <= enable_counter + 1;
+    end
+    if (enable_counter == '1) begin
+        enable <= 0;
+        enable_counter <= 0;
+    end
+end
+
+assign sound = (enable) ? (sound_high | sound_low) : 0;
 
 square_wave square_wave_high (
     .clk(clk),

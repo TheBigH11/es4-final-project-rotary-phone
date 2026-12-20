@@ -48,7 +48,7 @@ logic [3:0] lvl;
 logic [3:0] count;
 push_button button (
 	.hang_up(hang_up),
-    .clk(clk),
+    .clk(clk_top),
 	.push_one(push_one),
 	.push_two(push_two),
 	.lvl(lvl)
@@ -64,7 +64,8 @@ sevseg input_num (
 dtmf sound_out (
     .clk(clk_top),
     .sound(sound),
-    .num(input_digit)
+    .num(input_digit),
+    .trigger(new_input)
 );
 
 // PLL
