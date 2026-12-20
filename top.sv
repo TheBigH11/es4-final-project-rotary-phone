@@ -44,7 +44,10 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .reset(start_level)
 );
 
+logic [3:0] lvl;
+logic [3:0] count;
 push_button button (
+	.hang_up(hang_up),
     .clk(clk),
 	.push_one(push_one),
 	.push_two(push_two),
