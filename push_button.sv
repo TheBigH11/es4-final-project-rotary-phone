@@ -1,14 +1,18 @@
+//inputs: hang_up, clk, and two push buttons
+//outputs: count that tracks and outputs the number, lvl that is the chosen difficulty
+
 module push_button (
+    input logic hang_up,
     input logic clk,
     input logic push_one,
     input logic push_two,
+    output logic [3:0] count = 1,
     output logic [3:0] lvl
 );
 
-logic [3:0] count = 1;
 logic prev_one = 1;
 logic prev_two = 1;
-logic [19:0] idx;
+logic [19:0] idx = 0;
 
 always_ff @(posedge clk) begin
     if (idx == 20'b1111_1111_1111_1111_1111) begin
@@ -44,6 +48,8 @@ always_ff @(posedge clk) begin
     idx <= idx + 1;
 end
 
-assign lvl = count;
+always_ff @(negedge hang_up) begin
+    lvl = count;
+end
 
 endmodule
