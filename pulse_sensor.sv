@@ -38,6 +38,9 @@ always_ff @(posedge clk) begin
         // Check if the reciever has been put down
             hang_up <= 1;
         end else begin
+            if (hang_up == 1) begin
+                num <= 0;
+            end
             hang_up <= 0;
         end
         // Update previous values

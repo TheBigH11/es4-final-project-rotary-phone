@@ -1,26 +1,37 @@
 module top (
-	//phone
+	// phone
     input logic phone_in,
     output logic phone_pulse_led,
     output logic hang_up,
     output logic [6:0] sevseg_leds,
 
-	//rotary encoder
-	input logic encoder_clk,
-	input logic dt,
-	input logic sw,
+	// push button
+	input logic push_one,
+	input logic push_two,
     
     // VGA
     input logic clock_in,
     output logic hsync, vsync,
-    output logic [5:0] rgb
+    output logic [5:0] rgb,
+
+    // sound
+    output logic sound
 );
 
 logic [3:0] diff;
 logic [3:0] input_digit;
-logic clock_out;
+logic clock_out; // 25.125MHz
+logic clk_top; // 48MHz
 logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
+
+SB_HFOSC #(
+.CLKHF_DIV("0b00")
+) osc (
+.CLKHFPU(1'b1), // Power up
+.CLKHFEN(1'b1), // Enable
+.CLKHF(clk_top) // Clock output
+);
 
 // PLL
 logic locked;
@@ -43,19 +54,29 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .reset(start_level)
 );
 
-rotary_encoder encoder (
-	.clk(clock_out),
-	.encoder_clk(encoder_clk),
-	.dt(dt),
-	.sw(sw),
-	.lvl(diff)
+logic [3:0] lvl;
+logic [3:0] count;
+push_button button (
+	.hang_up(hang_up),
+    .clk(clk_top),
+	.push_one(push_one),
+	.push_two(push_two),
+	.lvl(lvl)
 );
+
+assign diff = 4'd5; // Temporary for testing
 
 sevseg input_num (
     .in(digit),
     .leds(sevseg_leds)
 );
 
+dtmf sound_out (
+    .clk(clk_top),
+    .sound(sound),
+    .num(input_digit),
+    .trigger(new_input)
+);
 
 // VGA
 logic [9:0] row;
