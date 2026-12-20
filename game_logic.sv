@@ -39,6 +39,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     logic playing = 0, next_playing = 0;
 
     logic [1:0] next_correct = 2'b00;
+    logic default_in_a_sec = 0;
     logic next_start_level = 0;
 
     logic first = 1;
@@ -52,7 +53,14 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     logic [hold_clk_len:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
     always_ff @(posedge hold_clk[hold_clk_len]) begin
-        if (digit !== next_digit) correct <= next_correct;
+        if ((digit !== next_digit) | (level == 'b1)) begin 
+            if ((next_correct == 2'b00) & (~default_in_a_sec)) default_in_a_sec = 1;
+            else if (default_in_a_sec) begin
+                correct <= next_correct;
+                default_in_a_sec = 0;
+            end
+            else correct <= next_correct;
+        end
         digit <= next_digit;        
         i <= next_i;
         cur_addr <= next_cur_addr;
