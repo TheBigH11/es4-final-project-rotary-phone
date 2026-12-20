@@ -38,14 +38,13 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     
     logic playing = 0, next_playing = 0;
 
-    logic [1:0] next_correct = 2'b0;
+    logic [1:0] next_correct = 2'b00;
     logic next_start_level = 0;
 
     logic first = 1;
     // logic next_first = 1;
 
     logic [3:0] next_digit;
-    assign next_digit = start_level ? current : player;
 
     /*  TODO: Look into this
         Idea: What if we have a always_ff statement that updates each of the variabels
@@ -66,6 +65,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
 
     // I think I need a drastically slower clock speed for this
     always_ff @(posedge clk) begin
+        next_digit <= start_level ? current : player;
         if (playing) begin
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
@@ -82,6 +82,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
             else if (start_level) begin
                 next_start_level <= 1'b0;
                 next_cur_addr <= 'b0;
+                next_correct <= 2'b00;
             end
             
             // User input section
@@ -108,12 +109,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
                     end
                     hold_clk <= 0;
                 end
-                if (hold_clk == 0) begin
-                    if (~first) begin
-                        next_correct <= 2'b00;
-                    end
-                    else first <= 0;
-                end
+                // else if next_correct <= 2'b00;
             end
             hold_clk <= hold_clk + 1;
         end
@@ -135,7 +131,6 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
                 next_i <= 'b0;
                 next_cur_addr <= 0;
 
-                // first <= 1;
                 first <= 1;
             end
         end
