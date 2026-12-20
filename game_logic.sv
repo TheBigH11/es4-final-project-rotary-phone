@@ -20,7 +20,7 @@ module game_logic #(parameter level_len=6) (
     output logic [3:0] current, // Current accessed thing in RAM
     output logic [1:0] correct = 2'b0, // Was the last input correct
 
-    output logic [3:0] digit // This is for the vga, but on my time
+    output logic [3:0] digit = 'hA // This is for the vga, but on my time
 
     // TEST CODE
     // output logic [level_len-1:0] level = '0,
@@ -131,8 +131,9 @@ module game_logic #(parameter level_len=6) (
                 // start_level <= 1;
                 next_start_level <=1;
                 
-                i <= 'b0;
+                // i <= 'b0;
                 next_i <= 'b0;
+                next_cur_addr <= 0;
 
                 // first <= 1;
                 next_first <= 1;
