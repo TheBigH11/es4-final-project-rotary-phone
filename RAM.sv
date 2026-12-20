@@ -14,11 +14,12 @@ module RAM #(parameter addr_len=6, data_len=32)
     logic [data_len-1:0] mem [2**addr_len-1:0];
     always_ff @(posedge clk)
         if (wr) begin
-            if (addr == 0) mem [addr] <= write;
-            else if (write == mem [addr-1]) begin
-                if (write + 1 > difficulty) mem [addr] <= write - 1;
-                else mem [addr] <= write + 1;
+            if (addr == 0) mem[addr] <= write;
+            else if (write == mem[addr-1]) begin
+                if (write + 1 > difficulty) mem[addr] <= write - 1; 
+                else mem[addr] <= write + 1; 
             end
+            else mem[addr] <= write;
         end
     assign read = mem[addr];
 endmodule

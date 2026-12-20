@@ -3,6 +3,7 @@ module tb_RAM;
     logic [4:0] addr;
     logic [3:0] write;
     logic [3:0] read;
+    logic [3:0] difficulty;
 
     RAM #(
         .addr_len(5), 
@@ -12,7 +13,8 @@ module tb_RAM;
         .wr(wr), 
         .addr(addr), 
         .write(write), 
-        .read(read)
+        .read(read),
+        .difficulty(difficulty)
     );
 
     always begin
@@ -21,10 +23,12 @@ module tb_RAM;
     end
 
     initial begin
+        $dumpvars(0, tb_RAM);
         clk = 0; 
         wr = 0;
         addr = 0;
         write = 0;
+        difficulty = 4'd9;
         #10;
         $display("clk: ", clk);
         $display("wr: ", wr);
@@ -36,11 +40,10 @@ module tb_RAM;
         $display("\nWriting");
         wr = 1;
         #10;
-        for (int i = 0; i < 2**4; i++) begin
+        for (int i = 0; i < 16; i = i + 1) begin
             addr = i;
-            #1;
-            write = write + 1;
-            #1;
+            #5;
+            $display("write: ", write);
         end
         #100;
 
@@ -48,7 +51,7 @@ module tb_RAM;
         wr = 0;
         addr = 0;
         #10;
-        for (int i = 0; i < 2**4; i++) begin
+        for (int i = 0; i < 16; i = i + 1) begin
             addr = i;
             $display("read: ", read);
             #5;
