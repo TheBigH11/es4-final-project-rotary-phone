@@ -49,7 +49,7 @@ always_ff @(posedge clk) begin
 end
 
 always_ff @(negedge hang_up) begin
-    lvl = count;
+    lvl <= count;
 end
 
 endmodule
