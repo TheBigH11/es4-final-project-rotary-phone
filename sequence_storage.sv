@@ -66,7 +66,8 @@ module sequence_storage #(parameter data_len=4, addr_len=6) (
         .clk(clk), 
         .wr(wr), 
         .addr(wr ? lu_addr : cur_addr), 
-        .write(write), 
+        .write(write),
+        .difficulty(difficulty),
         .read(current)
     );
 endmodule
