@@ -1,8 +1,7 @@
 # Inputs
 set_io -pullup yes phone_in 43
-set_io -pullup yes encoder_clk 38
-set_io -pullup yes dt 28
-set_io -pullup yes sw 34
+set_io -pullup yes push_one 38
+set_io -pullup yes push_two 28
 
 # Outputs
 set_io phone_pulse_led 36

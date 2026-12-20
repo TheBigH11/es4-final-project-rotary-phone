@@ -5,10 +5,9 @@ module top (
     output logic hang_up,
     output logic [6:0] sevseg_leds,
 
-	// rotary encoder
-	input logic encoder_clk,
-	input logic dt,
-	input logic sw,
+	// push button
+	input logic push_one,
+	input logic push_two,
     
     // VGA
     input logic clock_in,
@@ -45,13 +44,15 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .reset(start_level)
 );
 
-// rotary_encoder encoder (
-// 	.clk(clock_out),
-// 	.encoder_clk(encoder_clk),
-// 	.dt(dt),
-// 	.sw(sw),
-// 	.lvl(diff)
-// );
+logic [3:0] lvl;
+logic [3:0] count;
+push_button button (
+	.hang_up(hang_up),
+    .clk(clk),
+	.push_one(push_one),
+	.push_two(push_two),
+	.lvl(lvl)
+);
 
 assign diff = 4'd5; // Temporary for testing
 
