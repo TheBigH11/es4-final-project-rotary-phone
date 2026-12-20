@@ -42,7 +42,7 @@ module game_logic #(parameter level_len=6) (
     logic next_start_level = 0;
 
     logic first = 1;
-    logic next_first = 1;
+    // logic next_first = 1;
 
     logic [3:0] next_digit;
     assign next_digit = start_level ? current : player;
@@ -51,16 +51,16 @@ module game_logic #(parameter level_len=6) (
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
     // TODO this should be hold_clk[23]
-    logic [2:0] hold_clk = 0;
+    logic [23:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
-    always_ff @(posedge hold_clk[2]) begin
+    always_ff @(posedge hold_clk[23]) begin
         correct <= next_correct;
         i <= next_i;
         cur_addr <= next_cur_addr;
         start_level <= next_start_level;
         level <= next_level;
         //playing <= next_playing;
-        first <= next_first;
+        // first <= next_first;
         digit <= next_digit;
     end
 
@@ -75,7 +75,7 @@ module game_logic #(parameter level_len=6) (
                     next_i <= i + 1;
                     next_cur_addr <= i;
                 end
-                else next_first <= 0;
+                else first <= 0;
             end
             /*  Ends the loop if it's gone through everything 
                 (Puts start_level down and resets curr_addr) */
@@ -112,7 +112,7 @@ module game_logic #(parameter level_len=6) (
                     if (~first) begin
                         next_correct <= 2'b00;
                     end
-                    else next_first <= 0;
+                    else first <= 0;
                 end
             end
             hold_clk <= hold_clk + 1;
@@ -136,7 +136,7 @@ module game_logic #(parameter level_len=6) (
                 next_cur_addr <= 0;
 
                 // first <= 1;
-                next_first <= 1;
+                first <= 1;
             end
         end
     end
