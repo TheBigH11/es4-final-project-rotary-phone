@@ -43,18 +43,18 @@ module game_logic #(parameter level_len=6) (
 
     logic first = 1;
     // logic next_first = 1;
+    logic second = 0;
 
     logic [3:0] next_digit;
-    assign next_digit = start_level ? current : player;
 
     /*  TODO: Look into this
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
     // TODO this should be hold_clk[23]
-    logic [23:0] hold_clk = 0;
+    logic [3:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
-    always_ff @(posedge hold_clk[23]) begin
-        correct <= next_correct;
+    always_ff @(posedge hold_clk[2]) begin
+        if (hold_clk[3]) correct <= next_correct;
         i <= next_i;
         cur_addr <= next_cur_addr;
         start_level <= next_start_level;
@@ -70,12 +70,21 @@ module game_logic #(parameter level_len=6) (
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
             if (start_level && i <= level) begin
-                if (~first) begin
-                    next_correct <= 2'b11; // This is the prompt color
-                    next_i <= i + 1;
-                    next_cur_addr <= i;
+                /*  I want it to only advance to the next after we've shown 
+                    the current and one of nothing */
+                // This shows that we've already shown off the current number
+                if (i == next_i) begin
+                    next_digit <= 'hA;
+                    next_correct <= 00;
+                end else if (i != next_i | second) begin
+                    if (~first) begin
+                        next_correct <= 2'b11; // This is the prompt color
+                        next_i <= i + 1;
+                        next_cur_addr <= i;
+                    end
+                    else first <= 0;
+                    second <= 0;
                 end
-                else first <= 0;
             end
             /*  Ends the loop if it's gone through everything 
                 (Puts start_level down and resets curr_addr) */
@@ -139,6 +148,7 @@ module game_logic #(parameter level_len=6) (
                 first <= 1;
             end
         end
+        next_digit <= start_level ? current : player;
     end
     
     // I love magic numbers!

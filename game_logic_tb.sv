@@ -73,14 +73,14 @@ module tb_game_logic;
 
     // Game 2
     // Round 1
-        for (int i = 0; i < 5; i++) begin
+        for (int i = 0; i < 7; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
         phone_in = 1; #100;
 
     // Round 2
-        for (int i = 0; i < 5; i++) begin
+        for (int i = 0; i < 7; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
