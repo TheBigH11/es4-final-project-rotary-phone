@@ -29,7 +29,8 @@ module tb_game_logic;
     );
 
     game_logic #(
-        .level_len(5) // How many bits of level do we have
+        .level_len(5), // How many bits of level do we have
+        .hold_clk_len(2)
     ) game_logic_tb (
         .clk(clk), // clk
         .start(~hang_up), // Tells the game to start

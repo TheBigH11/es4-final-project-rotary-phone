@@ -11,7 +11,7 @@
             the player's position in that sequence
             however I plan to get around perameters
     */
-module game_logic #(parameter level_len=6) (
+module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     input logic clk, start, // The clk and start the game
     input logic [3:0] difficulty, // Current difficulty
     input logic [3:0] player, // Player input
@@ -51,17 +51,17 @@ module game_logic #(parameter level_len=6) (
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
     // TODO this should be hold_clk[23]
-    logic [3:0] hold_clk = 0;
+    logic [hold_clk_len:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
-    always_ff @(posedge hold_clk[2]) begin
-        if (hold_clk[3]) correct <= next_correct;
+    always_ff @(posedge hold_clk[hold_clk_len]) begin
+        correct <= next_correct;
+        digit <= next_digit;        
         i <= next_i;
         cur_addr <= next_cur_addr;
         start_level <= next_start_level;
         level <= next_level;
         //playing <= next_playing;
         // first <= next_first;
-        digit <= next_digit;
     end
 
     // I think I need a drastically slower clock speed for this
