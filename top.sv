@@ -81,7 +81,7 @@ game_logic #(
 ) u_game_logic (
     .clk(clock_out), // clk
     .start(~hang_up), // Tells the game to start
-    .difficulty(4'd9),
+    .difficulty(4'd3),
     // .difficulty(diff), // Current difficulty
     .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
