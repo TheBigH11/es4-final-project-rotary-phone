@@ -39,11 +39,11 @@ module tb_game_logic;
         .start_level(start_level), /*.next_start_level(next_start_level),*/ // Is the level currently starting
         .current(current), // Current accessed thing in RAM
         .correct(correct), // Was the last input correct
-        .digit(digit),
+        .digit(digit)
 
-        .level(level),
-        .i(i),
-        .hold_clk_top(hold_clk_top)
+        // .level(level),
+        // .i(i),
+        //.hold_clk_top(hold_clk_top)
     );
 
     always begin
@@ -73,20 +73,20 @@ module tb_game_logic;
 
     // Game 2
     // Round 1
-        for (int i = 0; i < 7; i++) begin
+        for (int i = 0; i < 5; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
         phone_in = 1; #100;
 
     // Round 2
-        for (int i = 0; i < 7; i++) begin
+        for (int i = 0; i < 5; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end
         phone_in = 1; #100;
 
-        for (int i = 0; i < 2; i++) begin
+        for (int i = 0; i < 7; i++) begin
             phone_in = 1; #5;
             phone_in = 0; #5;
         end

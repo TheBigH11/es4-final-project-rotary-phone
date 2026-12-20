@@ -20,19 +20,22 @@ module game_logic #(parameter level_len=6) (
     output logic [3:0] current, // Current accessed thing in RAM
     output logic [1:0] correct = 2'b0, // Was the last input correct
 
-    output logic [3:0] digit, // This is for the vga, but on my time
+    output logic [3:0] digit // This is for the vga, but on my time
 
     // TEST CODE
-    output logic [level_len-1:0] level = '0,
-    output logic [level_len-1:0] i = '0,
-    output logic hold_clk_top 
+    // output logic [level_len-1:0] level = '0,
+    // output logic [level_len-1:0] i = '0,
+    //output logic hold_clk_top 
 );
     // I should pipe down level to the seqence storage
     logic [level_len-1:0] cur_addr = 0, next_cur_addr = 0;
-    // logic [level_len-1:0] level = '0;
+    
+    logic [level_len-1:0] level = '0;
     logic [level_len-1:0] next_level = '0;
-    // logic [level_len-1:0] i = '0;
+    
+    logic [level_len-1:0] i = '0;
     logic [level_len-1:0] next_i = '0;
+    
     logic playing = 0, next_playing = 0;
 
     logic [1:0] next_correct = 2'b0;
@@ -49,14 +52,14 @@ module game_logic #(parameter level_len=6) (
         that are supposed to update with hold_clk */
     // TODO this should be hold_clk[23]
     logic [2:0] hold_clk = 0;
-    assign hold_clk_top = hold_clk[2];
+    //assign hold_clk_top = hold_clk[2];
     always_ff @(posedge hold_clk[2]) begin
         correct <= next_correct;
         i <= next_i;
         cur_addr <= next_cur_addr;
         start_level <= next_start_level;
         level <= next_level;
-        playing <= next_playing;
+        //playing <= next_playing;
         first <= next_first;
         digit <= next_digit;
     end
@@ -101,7 +104,7 @@ module game_logic #(parameter level_len=6) (
                     else begin
                         // Output loss
                         next_correct <= 2'b10;
-                        next_playing <= 1'b0;
+                        playing <= 1'b0;
                     end
                     hold_clk <= 0;
                 end
@@ -120,18 +123,18 @@ module game_logic #(parameter level_len=6) (
                 playing <= 1'b1;
                 next_playing <= 1'b1;
                 
-                level <= 'b0;
+                // level <= 'b0;
                 next_level <= 'b0;
                 
                 hold_clk <= 0;
                 
-                start_level <= 1;
+                // start_level <= 1;
                 next_start_level <=1;
                 
                 i <= 'b0;
                 next_i <= 'b0;
 
-                first <= 1;
+                // first <= 1;
                 next_first <= 1;
             end
         end

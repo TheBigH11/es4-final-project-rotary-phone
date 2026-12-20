@@ -4,6 +4,7 @@ module tb_sequence_storage;
     logic [4:0] cur_addr;
     logic [3:0] difficulty;
     logic [3:0] current;
+    logic reset;
     // logic wr;
     // logic [4:0] lu_addr;
     // logic [3:0] write;
@@ -15,6 +16,7 @@ module tb_sequence_storage;
         .w_once(w_once), 
         .cur_addr(cur_addr), 
         .difficulty(difficulty),
+        .reset(reset),
         .current(current)
         // .wr(wr),
         // .lu_addr(lu_addr),
