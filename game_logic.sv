@@ -50,7 +50,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     /*  TODO: Look into this
         Idea: What if we have a always_ff statement that updates each of the variabels
         that are supposed to update with hold_clk */
-    // TODO this should be hold_clk[23]
+    // TODO this should be hold_clk[hold_clk_len]
     logic [hold_clk_len:0] hold_clk = 0;
     //assign hold_clk_top = hold_clk[2];
     always_ff @(posedge hold_clk[hold_clk_len]) begin
