@@ -25,13 +25,27 @@ logic clk_top; // 48MHz
 logic new_input;
 assign phone_pulse_led = phone_in; // To show rotary pulses
 
+
 SB_HFOSC #(
 .CLKHF_DIV("0b00")
 ) osc (
 .CLKHFPU(1'b1), // Power up
 .CLKHFEN(1'b1), // Enable
-.CLKHF(clk_top) // Clock output
+.CLKHF(clk_top), // Clock output
+
+// Undefined signals
+.TRIM0(),
+.TRIM1(),
+.TRIM2(),
+.TRIM3(),
+.TRIM4(),
+.TRIM5(),
+.TRIM6(),
+.TRIM7(),
+.TRIM8(),
+.TRIM9()
 );
+
 
 // PLL
 logic locked;
@@ -45,7 +59,7 @@ logic [3:0] digit;
 
 mypll u_pll(clock_in, clock_out, locked);
 
-pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
+pulse_sensor #( .COUNTER_WIDTH(18) ) num_input (
     .in(phone_in),
     .clk(clock_out),
     .out(input_digit),
@@ -54,20 +68,18 @@ pulse_sensor #( .COUNTER_WIDTH(19) ) num_input (
     .reset(start_level)
 );
 
-logic [3:0] lvl;
-logic [3:0] count;
+logic [3:0] diff_count;
 push_button button (
 	.hang_up(hang_up),
-    .clk(clk_top),
+    .clk(clock_out),
 	.push_one(push_one),
 	.push_two(push_two),
-	.lvl(lvl)
+    .count(diff_count),
+	.lvl(diff)
 );
 
-assign diff = 4'd5; // Temporary for testing
-
 sevseg input_num (
-    .in(digit),
+    .in(diff_count),
     .leds(sevseg_leds)
 );
 
@@ -102,8 +114,7 @@ game_logic #(
 ) u_game_logic (
     .clk(clock_out), // clk
     .start(~hang_up), // Tells the game to start
-    .difficulty(4'd9),
-    // .difficulty(diff), // Current difficulty
+    .difficulty(diff), // Current difficulty
     .player(input_digit), // Player's most recent input
     .new_input(new_input), // Is the input new
     .start_level(start_level), // Is the level currently starting

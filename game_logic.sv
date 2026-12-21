@@ -62,10 +62,10 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
 
     always_ff @(posedge clk) begin
         next_digit <= start_level ? current : player;
-        if (playing) begin
+        if (playing & start) begin
             /*  This should loop through the sequence when then level starts,
                 and then turn itself off when the sequence is done */
-            if (start_level && i <= level) begin
+            if (start_level & i <= level) begin
                 if (~first) begin
                     next_correct <= 2'b11; // This is the prompt color
                     next_i <= i + 1;
@@ -108,22 +108,26 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
             end
             hold_clk <= hold_clk + 1;
         end
-        else begin
-            // This block will execute each tick if the game is lost
-            if (start) begin
-                playing <= 1'b1;
-                
-                next_level <= 'b0;
-                
-                hold_clk <= 0;
-                
-                next_start_level <=1;
-                next_i <= 'b0;
-                next_cur_addr <= 0;
+        // This block will execute each tick if the game is lost
+        else if (start) begin
+            playing <= 1'b1;
+            next_playing <= 1'b1;
+            
+            // level <= 'b0;
+            next_level <= 'b0;
+            
+            hold_clk <= 0;
+            
+            // start_level <= 1;
+            next_start_level <=1;
+            
+            // i <= 'b0;
+            next_i <= 'b0;
+            next_cur_addr <= 0;
 
-                first <= 1;
-            end
+            first <= 1;
         end
+        else playing <= 0;
     end
     
     // I love magic numbers!
