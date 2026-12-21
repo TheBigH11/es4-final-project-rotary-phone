@@ -6,7 +6,7 @@ module push_button (
     input logic clk,
     input logic push_one,
     input logic push_two,
-    output logic [3:0] count = 9,
+    output logic [3:0] count = 9, // Default to using all digits
     output logic [3:0] lvl = 9
 );
 
