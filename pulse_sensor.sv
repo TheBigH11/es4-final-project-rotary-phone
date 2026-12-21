@@ -5,7 +5,7 @@ module pulse_sensor #( parameter COUNTER_WIDTH=20, parameter PREV_WIDTH=20 ) (
     input logic in,
     input logic clk,
     input logic reset,
-    output logic hang_up,
+    output logic hang_up = 0,  // TODO: Does this fix the starting-too-soon issue?
     output logic [3:0] out = 4'hA,
     output logic new_input = 0
 );

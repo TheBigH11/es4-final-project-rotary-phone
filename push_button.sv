@@ -6,16 +6,16 @@ module push_button (
     input logic clk,
     input logic push_one,
     input logic push_two,
-    output logic [3:0] count = 1,
-    output logic [3:0] lvl
+    output logic [3:0] count = 9,
+    output logic [3:0] lvl = 9
 );
 
 logic prev_one = 1;
 logic prev_two = 1;
-logic [19:0] idx = 0;
+logic [18:0] idx = 0;
 
 always_ff @(posedge clk) begin
-    if (idx == 20'b1111_1111_1111_1111_1111) begin
+    if (idx == '1) begin // 20'b1111_1111_1111_1111_1111
         if (push_one == 0) begin
             if (count > 1 && prev_one == 1) begin
                 count <= count - 1;
