@@ -27,7 +27,16 @@ SB_PLL40_CORE #(
 		.RESETB(1'b1),
 		.BYPASS(1'b0),
 		.REFERENCECLK(clock_in),
-		.PLLOUTCORE(clock_out)
+		.PLLOUTCORE(clock_out),
+
+		// Undefined signals
+		.PLLOUTGLOBAL(),
+		.EXTFEEDBACK(),
+		.LATCHINPUTVALUE(),
+		.SDO(),
+		.SDI(),
+		.SCLK(),
+		.DYNAMICDELAY()
 		);
 
 endmodule
