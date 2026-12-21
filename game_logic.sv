@@ -111,17 +111,12 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
         // This block will execute each tick if the game is lost
         else if (start) begin
             playing <= 1'b1;
-            next_playing <= 1'b1;
             
-            // level <= 'b0;
             next_level <= 'b0;
             
             hold_clk <= 0;
             
-            // start_level <= 1;
             next_start_level <=1;
-            
-            // i <= 'b0;
             next_i <= 'b0;
             next_cur_addr <= 0;
 
