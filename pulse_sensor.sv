@@ -45,7 +45,7 @@ always_ff @(posedge clk) begin
     end
     counter <= counter + 1;
 
-    // This shit only supposed to be on for one pulse
+    // This is only supposed to be on for one pulse
     if (new_input == 1) new_input <= 0;
 
     // Reset
@@ -55,7 +55,6 @@ always_ff @(posedge clk) begin
         counter <= 0;
         previous <= '1;
     end
-    // out <= num; // Testing
 end
 
 endmodule
