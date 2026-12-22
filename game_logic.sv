@@ -44,7 +44,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
     always_ff @(posedge hold_clk[hold_clk_len]) begin
         /*  This was implemented to fix a bug where the colors would show early 
             and correct and incorrect wouldn't show at all */
-        if ((digit !== next_digit) | (level == 'b1)) begin 
+        if ((digit !== next_digit) | (level <= 'b1)) begin 
             if ((next_correct == 2'b00) & (~default_in_a_sec)) default_in_a_sec = 1;
             else if (default_in_a_sec) begin
                 correct <= next_correct;
@@ -122,7 +122,10 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
 
             first <= 1;
         end
-        else playing <= 0;
+        else begin
+            // If we haven't started the game, nobody should be playing
+            playing <= 0;
+        end
     end
     
     // I love magic numbers!
