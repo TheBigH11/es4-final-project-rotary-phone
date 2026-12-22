@@ -10,7 +10,7 @@ module freq_mux (
     output logic [12:0] freq_div_1,
     output logic [12:0] freq_div_2
 );
-    // Formula: freq_div = 0.5 * 48MHz / (desired tone frequency)
+    // Formula: freq_div = (1/16) * 48MHz / (desired tone frequency)
     
     always_comb begin
         case(number)
