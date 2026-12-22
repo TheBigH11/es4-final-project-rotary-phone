@@ -14,7 +14,6 @@ module rotary_encoder (
 logic [3:0] count = 4'd1;
 logic sync_enclk, sync_dt, sync_sw;
 logic buff_enclk, buff_dt, buff_sw;
-logic [2:0] idx;
 
 //next state logic
 typedef enum logic [1:0] {s0 = 2'b0, s1 = 2'b01, s2 = 2'b10, s3 = 2'b11} statetype;
@@ -74,18 +73,6 @@ always_ff @(posedge clk) begin
         else
             count <= 9;
     end
-
-    if (sync_enclk==encoder_clk && sync_dt==dt && sync_sw==sw) begin
-        idx <= 0;
-        if (sync_sw)
-        lvl <= count;
-    end else if (idx==7) begin
-        sync_enclk <= encoder_clk;
-        sync_dt <= dt;
-        sync_sw <= sw;
-    end else begin
-        idx <= idx + 1; 
-    end 
 end
 
 endmodule
