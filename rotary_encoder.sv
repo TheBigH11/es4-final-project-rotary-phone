@@ -68,7 +68,7 @@ always_ff @(posedge clk) begin
             count <= count - 1;
         else 
             count <= 1;
-    end else if (state == s3 && nextstate == s0) begin
+    end else if (state == s0 && nextstate == s3) begin
         if (count < 9)
             count <= count + 1;
         else
