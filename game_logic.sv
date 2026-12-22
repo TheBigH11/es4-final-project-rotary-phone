@@ -123,6 +123,7 @@ module game_logic #(parameter level_len=6, hold_clk_len = 23) (
             first <= 1;
         end
         else begin
+            // If we haven't started the game, nobody should be playing
             playing <= 0;
         end
     end
